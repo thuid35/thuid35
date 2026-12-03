@@ -191,3 +191,92 @@ window.THUID_EVENTS = [
 
 - GitHub Pages：repo 根目錄即站台，`CNAME` = `thuid.net`。
 - DNS：`thuid.net` A 記錄指向 GitHub Pages 4 個 IP（185.199.108–111.153）；`www` CNAME → `<user>.github.io`；子網域 `2023ex / 2024ex / 2025ex / idweek` 維持各自現有設定不變。
+
+---
+
+# v2 變更（覆寫上方第 2、3.1、4.7、8 節；其餘不變）
+
+## A. 色彩重新配置
+
+方向：底色從冷灰綠改為**暖紙色中性底**；主按鈕改為**墨黑**；全站唯一的亮點色是**螢光萊姆**（像素方塊、focus、目前所在的導覽項）；四個年份色改從**各屆展覽自己的視覺**取色，而不是隨意的彩色。所有組合都檢查過 WCAG AA 對比。
+
+```css
+:root {
+  --bg:          #EEEDE8;  /* 暖紙底 */
+  --surface:     #E3E1DA;  /* 次按鈕、作用中列 */
+  --line:        #D6D3CA;  /* 1px 格線 */
+  --line-strong: #B9B5AA;
+  --ink:         #111111;
+  --muted:       #5E5B53;  /* 對 bg 5.78:1 */
+  --cta:         #111111;  /* 主按鈕底 */
+  --cta-ink:     #FFFFFF;
+  --accent:      #D4FF3A;  /* 萊姆：像素方塊、focus、current nav 底線 */
+  --night:       #111111;  /* footer 底 */
+  --night-ink:   #EEEDE8;
+
+  /* 年份色（取自各展主視覺）+ 該色上的文字色 */
+  --y2023: #4F4FD9;  --y2023-on: #FFFFFF;  /* 你說的今天：靛藍 6.08:1 */
+  --y2024: #B0505B;  --y2024-on: #FFFFFF;  /* 綺想：乾燥玫瑰 5.07:1 */
+  --y2025: #6B7A2E;  --y2025-on: #FFFFFF;  /* 大厝特厝：橄欖 4.72:1 */
+  --y2026: #E08A1E;  --y2026-on: #111111;  /* 孵化：琥珀 7.03:1 */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111110; --surface: #1C1C1A; --line: #2C2B28; --line-strong: #44423D;
+    --ink: #EEEDE8; --muted: #A19E95;
+    --cta: #D4FF3A; --cta-ink: #111111;
+    --night: #0A0A09; --night-ink: #EEEDE8;
+  }
+}
+```
+
+規則：
+- 移除舊的 `--green / --green-hi / --mint` 與所有直接寫死的舊色值；原本用 green 的地方 → `--cta`（按鈕）或 `--accent`（像素方塊、focus 外框、目前導覽項）。
+- 目前導覽項：文字維持 `--ink`，下方加 2px `--accent` 底線（萊姆字在淺底上看不清楚）。focus 外框：淺色模式 `outline: 2px solid var(--ink)` + `box-shadow: 0 0 0 4px var(--accent)`；深色模式外框用 `--accent`。
+- 字標冒號兩個像素方塊：上 `--accent`、下 `--y2023`。
+- 年份按鈕／備援色塊文字一律用對應的 `--yXXXX-on`，不再用 `[data-year] { --on }` 的特例覆寫。
+- 2025 的白色 logo 圖區底色：`#3E4521`（`--y2025` 加深），取代原本寫死的 `#4A5236`。
+- 圖片區淡底：`color-mix(in srgb, var(--c) 14%, var(--bg))`。
+- `theme-color` meta 改 `#EEEDE8`。
+
+## B. 技術：改為 Next.js，部署於 Vercel（視覺 1:1，不改設計）
+
+- Next.js 15（App Router）+ TypeScript + React 19。**不用 Tailwind**；把 style.css 原樣移植為 `app/globals.css`（套用 A 節的新色）。class 名稱保持不變，避免設計走樣。
+- 字型：維持 Google Fonts `<link>`（放在 `app/layout.tsx` 的 `<head>`），與現在相同，不改 next/font，以免字重/字距變化。
+- 圖片：維持一般 `<img>`（外部子網域圖片，不經 Image Optimization），關閉 `@next/next/no-img-element` 規則。
+- 全頁為 Server Component 靜態產生；只有需要互動的部分是 Client Component。
+- 結構：
+
+```
+app/
+  layout.tsx        # <html lang="zh-Hant-TW">、metadata（title/description/OG/canonical/themeColor）、字型 link、JSON-LD
+  page.tsx          # 組合各區塊
+  not-found.tsx     # 取代 404.html，同樣式
+  globals.css       # 原 style.css + 新色
+  icon.svg          # 原 favicon.svg
+components/
+  Ticker.tsx  Header.tsx(client: subnav 高亮)  Hero.tsx
+  ReviewPanel.tsx  EventCard.tsx  EventImage.tsx(client: onError 備援)
+  IndexPreview.tsx(client: tablist/鍵盤)  Timeline.tsx  Footer.tsx
+  Reveal.tsx(client: IntersectionObserver 進場，或一個掛在 layout 的 RevealObserver)
+lib/events.ts       # 型別化的活動資料（內容照 events.js）
+next.config.ts      # 不需特別設定；可加 poweredByHeader:false
+vercel.json         # www.thuid.net → thuid.net 301
+```
+
+- 無 JS 時進場動畫元素必須可見（保留 `html.js` 機制：layout 內 inline script 加上 class）。
+- metadata 用 Next 的 `export const metadata`；`metadataBase: new URL("https://thuid.net")`。
+- 刪除舊的 `index.html`、`404.html`、`assets/`、`favicon.svg`、`CNAME`（Vercel 不用 CNAME 檔）。
+- `package.json` scripts：`dev`、`build`、`start`、`lint`。`.gitignore` 含 `node_modules`、`.next`、`.vercel`。
+
+## C. Footer：滿版巨型字
+
+- footer 最下方新增一列：`THUiD35` 從左到右**剛好撐滿**內容寬度（左右各對齊外框 gutter），像 github.com / discord.com 的 footer 大字。
+- 實作：inline SVG，`viewBox` 固定，`<text>` 使用 `textLength` = viewBox 寬 + `lengthAdjust="spacingAndGlyphs"`，`font-family` = Mona Sans、`font-weight: 800`、`letter-spacing:-0.04em`、`fill: var(--night-ink)`；SVG `width:100%; height:auto; display:block`。`i` 後的位置（`THUiD` 與 `35` 之間）放一個 `--accent` 像素方塊（SVG `<rect>`），呼應頁首字標。
+- 字底部貼齊 footer 底邊（可被裁掉約 8%，像 Universe hero 那樣），上方保留原本 footer 三欄與 © 列（© 列移到大字上方）。
+- `aria-hidden="true"`（裝飾用），旁邊已有可讀的 logo 文字。
+
+## D. 部署（README 改寫）
+
+- Vercel 匯入 GitHub repo，Framework Preset 自動偵測 Next.js，不需設定。
+- Domains 加 `thuid.net`（主要）與 `www.thuid.net`（redirect 到主網域）。DNS：apex A 記錄 → `76.76.21.21`；`www` CNAME → `cname.vercel-dns.com`。子網域 `2023ex / 2024ex / 2025ex / idweek` 保持原設定。

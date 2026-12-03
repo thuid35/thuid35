@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "www.thuid.net" }],
+      "destination": "https://thuid.net/$1",
+      "permanent": true
+    }
+  ]
+}
