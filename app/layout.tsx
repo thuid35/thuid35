@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { GoogleTagManagers, GoogleTagManagersNoScript } from "@/components/GoogleTagManagers";
+import { ANALYTICS_ENABLED, GTM_IDS } from "@/lib/analytics";
 import { buildJsonLd } from "@/lib/jsonld";
 import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo";
 import "./globals.css";
@@ -75,7 +77,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {ANALYTICS_ENABLED && <GoogleTagManagersNoScript ids={GTM_IDS} />}
+        {children}
+        {ANALYTICS_ENABLED && <GoogleTagManagers ids={GTM_IDS} />}
+      </body>
     </html>
   );
 }

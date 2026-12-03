@@ -4,14 +4,19 @@ import { events } from "./lib/events";
 // Event sub-sites whose key visuals are hot-linked on the page.
 const imageHosts = events.map((ev) => new URL(ev.url).origin).join(" ");
 
+// Google Tag Manager + GA4 endpoints.
+const gtm = "https://www.googletagmanager.com";
+const ga = "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com";
+
 const csp = [
   "default-src 'self'",
   // Next.js injects inline bootstrap scripts; nonces would force dynamic rendering.
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline' ${gtm}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
-  `img-src 'self' data: ${imageHosts}`,
-  "connect-src 'self'",
+  `img-src 'self' data: ${imageHosts} ${ga}`,
+  `connect-src 'self' ${ga}`,
+  `frame-src ${gtm}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
