@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GoogleTagManagers, GoogleTagManagersNoScript } from "@/components/GoogleTagManagers";
 import { ANALYTICS_ENABLED, GTM_IDS } from "@/lib/analytics";
@@ -82,6 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {ANALYTICS_ENABLED && <GoogleTagManagersNoScript ids={GTM_IDS} />}
         {children}
         {ANALYTICS_ENABLED && <GoogleTagManagers ids={GTM_IDS} />}
+        <Analytics />
         <SpeedInsights />
       </body>
     </html>
