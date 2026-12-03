@@ -81,7 +81,7 @@
 
 ### 4.2 `header`（sticky）
 - 左：文字 logo `THUiD■35`（■ 為 mint 方塊）。
-- 右：次連結 `id.thu.edu.tw ↗`（系網 https://id.thu.edu.tw/），主按鈕 `instagram ↗`（https://www.instagram.com/thuid_35/）。
+- 右：次連結 `id.thu.edu.tw ↗`（系網 https://id.thu.edu.tw/），主按鈕 `instagram ↗`（https://www.instagram.com/thuid.35/）。
 - 下方第二列 subnav（左側留空一格，同 Universe）：`2023` `2024` `2025` `2026` `index` `timeline`，點擊捲動到面板對應卡片/區塊；目前所在區塊用 `--green` 文字標示（IntersectionObserver）。
 
 ### 4.3 `hero`

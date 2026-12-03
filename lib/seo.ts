@@ -9,7 +9,7 @@ export const SITE_KEYWORDS = [
   "孵化", "設計展", "台中設計展",
 ];
 export const OG_IMAGE_URL = `${SITE_URL}/opengraph-image`;
-export const IG_URL = "https://www.instagram.com/thuid_35/";
+export const IG_URL = "https://www.instagram.com/thuid.35/";
 export const DEPT_URL = "https://id.thu.edu.tw/";
 export const UNIVERSITY_URL = "https://www.thu.edu.tw/";
 export const VENUE_ADDRESS = "台灣大道四段1727號 東海大學工業設計系館";

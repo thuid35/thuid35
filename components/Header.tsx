@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { IG_URL } from "@/lib/seo";
 
 const links = [
   ["#card-2023", "2023"],
@@ -59,7 +60,7 @@ export default function Header() {
         </Link>
         <div className="header-actions">
           <a className="link-sub" href="https://id.thu.edu.tw/" target="_blank" rel="noopener">id.thu.edu.tw ↗</a>
-          <a className="btn btn-primary btn-sm" href="https://www.instagram.com/thuid_35/" target="_blank" rel="noopener">
+          <a className="btn btn-primary btn-sm" href={IG_URL} target="_blank" rel="noopener">
             <span>instagram</span><span className="arrow" aria-hidden="true">↗</span>
           </a>
         </div>

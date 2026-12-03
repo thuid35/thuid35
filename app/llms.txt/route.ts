@@ -20,7 +20,7 @@ export function GET() {
     "## Links",
     "",
     `- [東海大學工業設計學系](${DEPT_URL}): 系網`,
-    `- [Instagram @thuid_35](${IG_URL}): 第35屆 IG`,
+    `- [Instagram @thuid.35](${IG_URL}): 第35屆 IG`,
     `- [thuid.net](${SITE_URL}/): 本站首頁`,
     "",
     "## Optional",

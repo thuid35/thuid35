@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { events } from "@/lib/events";
+import { IG_URL } from "@/lib/seo";
 
 export default function Footer() {
   return (
@@ -22,7 +23,7 @@ export default function Footer() {
             <h2>links</h2>
             <ul>
               <li><a href="https://id.thu.edu.tw/" target="_blank" rel="noopener">id.thu.edu.tw ↗</a></li>
-              <li><a href="https://www.instagram.com/thuid_35/" target="_blank" rel="noopener">instagram ↗</a></li>
+              <li><a href={IG_URL} target="_blank" rel="noopener">instagram ↗</a></li>
             </ul>
           </div>
         </div>
