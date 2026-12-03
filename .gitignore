@@ -4,3 +4,9 @@ node_modules
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store
+
+# env files (secrets)
+.env
+.env*.local
+.env.*
+!.env.example

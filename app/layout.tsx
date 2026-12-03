@@ -64,7 +64,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');" }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          // Escape <, >, & and line separators so data can never close the <script> tag.
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd)
+              .replace(/</g, "\\u003c")
+              .replace(/>/g, "\\u003e")
+              .replace(/&/g, "\\u0026")
+              .replace(new RegExp("\\u2028", "g"), "\\u2028")
+              .replace(new RegExp("\\u2029", "g"), "\\u2029"),
+          }}
         />
       </head>
       <body>{children}</body>
