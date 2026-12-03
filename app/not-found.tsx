@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "404 — THUiD 35",
-  robots: { index: false },
+  title: "找不到頁面",
+  robots: { index: false, follow: true },
 };
 
 export default function NotFound() {

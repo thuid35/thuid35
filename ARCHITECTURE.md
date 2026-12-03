@@ -280,3 +280,83 @@ vercel.json         # www.thuid.net → thuid.net 301
 
 - Vercel 匯入 GitHub repo，Framework Preset 自動偵測 Next.js，不需設定。
 - Domains 加 `thuid.net`（主要）與 `www.thuid.net`（redirect 到主網域）。DNS：apex A 記錄 → `76.76.21.21`；`www` CNAME → `cname.vercel-dns.com`。子網域 `2023ex / 2024ex / 2025ex / idweek` 保持原設定。
+
+---
+
+# v3：SEO 與爬蟲（搜尋引擎 + AI crawler）
+
+目標：thuid.net 可被 Google / Bing 等搜尋引擎與 AI 爬蟲（訓練、搜尋、使用者即時抓取）完整讀取與引用。**不改任何視覺設計。**
+
+## E1. `app/robots.ts`（Next MetadataRoute.Robots）
+
+- 第一組 `userAgent: "*"`，`allow: "/"`，無 disallow。
+- 第二組：明確列出 AI 與搜尋爬蟲，同樣 `allow: "/"`（明示歡迎，避免主機商或預設規則誤擋）：
+  `Googlebot, Bingbot, Google-Extended, GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, Claude-SearchBot, anthropic-ai, PerplexityBot, Perplexity-User, CCBot, Applebot, Applebot-Extended, Amazonbot, meta-externalagent, DuckAssistBot, cohere-ai, MistralAI-User, YouBot`
+  （放在 `lib/seo.ts` 的 `CRAWLERS` 常數，robots.ts 引用。）
+- `sitemap: "https://thuid.net/sitemap.xml"`，`host: "https://thuid.net"`。
+
+## E2. `app/sitemap.ts`
+
+- 單一 URL `https://thuid.net/`，`lastModified` = 建置時間，`changeFrequency: "monthly"`，`priority: 1`。
+- 子網域屬於各自的站，不列入（sitemap 不能跨主機）。
+
+## E3. `llms.txt` / `llms-full.txt`（給 LLM 的站點說明）
+
+- 以 Route Handler 產生，資料來自 `lib/events.ts`，`export const dynamic = "force-static"`，`Content-Type: text/plain; charset=utf-8`：
+  - `app/llms.txt/route.ts`：依 llmstxt.org 格式——`# THUiD 35 — 東海大學工業設計學系第35屆`、`> ` 一句摘要、一段說明，`## Events` 下每場活動一行 `- [活動名](子網域): 類型・日期・地點・slogan`，`## Links` 列系網與 IG，`## Optional` 指向 `/llms-full.txt`。
+  - `app/llms-full.txt/route.ts`：完整版，每場活動一個 `##` 小節，含所有欄位（中文名、英文副題、類型、起訖日期、地點與完整地址、slogan、網址）。
+
+## E4. Metadata 強化（`app/layout.tsx`，集中常數放 `lib/seo.ts`）
+
+- `title: { default: "THUiD 35 — 東海大學工業設計學系第35屆 2023–2026 活動回顧", template: "%s — THUiD 35" }`
+- `description`（約 120 字中文）：「東海大學工業設計學系（東海工設）第35屆 THUiD 35 的四年活動回顧，收錄 2023 大一期末展《你說的今天，是昨天還是明天？》、2024 期末展《綺想》、2025 期中展《大厝特厝》與 2026 東海工設週 IDWEEK《孵化 INKUBATION》，一次看完展覽日期、地點與官方網站。」
+- `keywords`：東海大學, 東海工設, 東海大學工業設計學系, 工業設計, THUiD, THUiD35, 東海工設35屆, 期末展, 期中展, 東海工設週, IDWEEK, 綺想, 大厝特厝, 孵化, 設計展, 台中設計展
+- `applicationName: "THUiD 35"`, `authors/creator/publisher: "THUiD 35"`, `category: "design"`
+- `robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } }`
+- `alternates: { canonical: "/", languages: { "zh-Hant-TW": "/" } }`
+- `openGraph`: `siteName: "THUiD 35"`, `locale: "zh_TW"`, type website, url `/`；圖片由 E5 自動帶入。
+- `twitter: { card: "summary_large_image", title, description }`
+- `formatDetection: { telephone: false, address: false, email: false }`
+- `verification`：從環境變數讀 `GOOGLE_SITE_VERIFICATION` → `google`，`BING_SITE_VERIFICATION` → `other: { "msvalidate.01": ... }`；未設定時不輸出。
+- `app/not-found.tsx`：`metadata.robots = { index: false, follow: true }`，title「找不到頁面」。
+
+## E5. 社群分享圖 `app/opengraph-image.tsx` + `app/twitter-image.tsx`
+
+- `next/og` `ImageResponse`，1200×630，`alt`：「THUiD 35 — 東海大學工業設計學系第35屆 2023–2026 活動回顧」。
+- 構圖（同網站語言，**僅用英數字**，避免在 edge 打包 CJK 字型）：底 `#EEEDE8`；左上 mono `2023 → 2026 / thuid.net`；中間巨型 `THUiD` + 兩個像素方塊（上 `#D4FF3A`、下 `#4F4FD9`）+ `35`，黑色 800 字重；底部四條等寬色條（四個年份色）各標 `2023 / 2024 / 2025 / 2026`（白或黑字依 `-on` 色）。字型可用 ImageResponse 預設字型。
+- `twitter-image.tsx` 直接 re-export 同一張（`export { default, alt, size, contentType } from "./opengraph-image"`）。
+
+## E6. `app/manifest.ts`
+
+- `name: "THUiD 35 — 東海工設第35屆活動回顧"`, `short_name: "THUiD 35"`, `start_url: "/"`, `display: "browser"`, `background_color/theme_color: "#EEEDE8"`, `lang: "zh-Hant-TW"`, icons：`/icon.svg`（`sizes: "any"`, `type: "image/svg+xml"`）。
+
+## E7. 結構化資料（取代 layout 內現有 JSON-LD；產生函式放 `lib/jsonld.ts`）
+
+`@graph`，各節點用 `@id` 互相引用：
+- `WebSite`（`https://thuid.net/#website`）：name「THUiD 35」、alternateName [「THUiD35」,「東海工設35屆」,「東海大學工業設計學系第35屆」]、url、inLanguage `zh-Hant-TW`、publisher → `#org`。
+- `Organization`（`#org`）：name「THUiD 35 — 東海大學工業設計學系第35屆」、url、logo（`https://thuid.net/opengraph-image`）、sameAs：IG + 四個子網域、`parentOrganization`：`{ "@type": "EducationalOrganization", name: "東海大學工業設計學系", url: "https://id.thu.edu.tw/", parentOrganization: { "@type": "CollegeOrUniversity", name: "東海大學", url: "https://www.thu.edu.tw/" } }`。
+- `WebPage`（`#webpage`）：url、name=title default、description、isPartOf `#website`、about `#org`、inLanguage、`primaryImageOfPage` → og 圖、`mainEntity` → `#events`。
+- `ItemList`（`#events`）：4 個 `ListItem`（position 1–4，item → 各活動 `@id`）。
+- 每場 `ExhibitionEvent`（`@id` = `${url}/#event`）：name、alternateName=subtitle、description=slogan、startDate、**endDate**、`eventStatus: EventScheduled`、`eventAttendanceMode: OfflineEventAttendanceMode`、`isAccessibleForFree: true`、`inLanguage`、image、url、organizer → `#org`、location：
+  `{ "@type": "Place", name: venue, address: { "@type": "PostalAddress", streetAddress: "台灣大道四段1727號 東海大學工業設計系館", addressLocality: "西屯區", addressRegion: "臺中市", postalCode: "407224", addressCountry: "TW" } }`
+
+`lib/events.ts` 新增欄位 `endISO`：2023 → `2024-01-12`、2024 → `2025-01-09`、2025 → `2025-05-23`、2026 → `2025-12-29`。
+
+## E8. 頁面語意（不改外觀）
+
+- `globals.css` 新增標準 `.sr-only`。
+- Hero `<h1>`：移除 `aria-label`，在字標後加 `<span className="sr-only">THUiD 35 — 東海大學工業設計學系第35屆 2023–2026 活動回顧</span>`，讓 h1 有可索引的完整文字（裝飾 span 維持 aria-hidden）。
+- 卡片與預覽 `<img>` 的 alt：`${title}（${id} ${typeZh}）主視覺`；加 `width`/`height` 屬性（用 4:3 的 800×600）避免 CLS，CSS 已控制實際尺寸。
+- 卡片、時間軸、預覽中的日期用 `<time dateTime={startISO}>`（顯示文字不變）。
+- 每張活動卡片的外連按鈕保留 `rel="noopener"`（**不要**加 nofollow，讓子網域獲得連結權重）。
+
+## E9. 不做的事
+
+- 不加任何追蹤碼、不加 `X-Robots-Tag`。Vercel 的 preview 部署會自動 noindex，production 不受影響。
+
+## E10. README 補充「上線後 SEO 步驟」
+
+- Google Search Console、Bing Webmaster Tools 驗證網域（Vercel 環境變數 `GOOGLE_SITE_VERIFICATION`、`BING_SITE_VERIFICATION`），提交 `https://thuid.net/sitemap.xml`。
+- 用 Rich Results Test 檢查 ExhibitionEvent。
+- 確認 `/robots.txt`、`/sitemap.xml`、`/llms.txt`、`/llms-full.txt`、`/opengraph-image` 可正常開啟。
+- 建議各子網域也加上指回 `https://thuid.net/` 的連結與各自的 robots/sitemap。

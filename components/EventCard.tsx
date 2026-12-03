@@ -8,7 +8,7 @@ export default function EventCard({ ev, total }: { ev: EventItem; total: number 
       <div className="stripe"><span className="mono">{pad(ev.index)} / {pad(total)}</span></div>
       <p className="big-year">{ev.id}</p>
       <div className="media">
-        <EventImage src={ev.image} title={ev.title} />
+        <EventImage src={ev.image} title={ev.title} alt={`${ev.title}（${ev.id} ${ev.typeZh}）主視覺`} />
       </div>
       <p className="tag">{ev.type}</p>
       <div>
@@ -17,7 +17,7 @@ export default function EventCard({ ev, total }: { ev: EventItem; total: number 
       </div>
       <p className="slogan">{ev.slogan}</p>
       <dl className="info">
-        <div><dt>date</dt><dd>{ev.dateText}</dd></div>
+        <div><dt>date</dt><dd><time dateTime={ev.dateISO}>{ev.dateText}</time></dd></div>
         <div><dt>venue</dt><dd>{ev.venue}</dd></div>
       </dl>
       <a className="btn btn-year" href={ev.url} target="_blank" rel="noopener">

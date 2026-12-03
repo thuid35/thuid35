@@ -41,3 +41,10 @@ vercel.json        www.thuid.net → thuid.net 永久轉址
    - `thuid.net`：apex A 記錄指向 `76.76.21.21`。
    - `www`：CNAME 指向 `cname.vercel-dns.com`。
    - 子網域 `2023ex`、`2024ex`、`2025ex`、`idweek` 維持各自現有設定不變。
+
+## 上線後 SEO 步驟
+
+- 在 Google Search Console、Bing Webmaster Tools 驗證網域：於 Vercel 環境變數設定 `GOOGLE_SITE_VERIFICATION`、`BING_SITE_VERIFICATION`（未設定時不輸出驗證 meta），並提交 `https://thuid.net/sitemap.xml`。
+- 用 Rich Results Test 檢查 ExhibitionEvent 結構化資料。
+- 確認 `/robots.txt`、`/sitemap.xml`、`/llms.txt`、`/llms-full.txt`、`/opengraph-image` 可正常開啟。
+- 建議各子網域也加上指回 `https://thuid.net/` 的連結，以及各自的 robots / sitemap。

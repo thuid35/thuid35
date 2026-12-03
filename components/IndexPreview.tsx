@@ -72,14 +72,14 @@ export default function IndexPreview() {
             onKeyDown={onPanelKey}
           >
             <div className="preview-media">
-              <EventImage key={ev.id} src={ev.image} title={ev.title} />
+              <EventImage key={ev.id} src={ev.image} title={ev.title} alt={`${ev.title}（${ev.id} ${ev.typeZh}）主視覺`} />
             </div>
             <div className="preview-body">
               <p className="mono">{ev.id} / {ev.type} <span className="px" aria-hidden="true"></span></p>
               <h3 className="preview-title">{ev.title}</h3>
               <p className="muted">{ev.subtitle} · {ev.typeZh}</p>
               <p className="muted">{ev.slogan}</p>
-              <p className="mono small">{ev.dateText} / {ev.venue}</p>
+              <p className="mono small"><time dateTime={ev.dateISO}>{ev.dateText}</time> / {ev.venue}</p>
             </div>
             <div className="preview-actions">
               <button type="button" className="btn btn-secondary" onClick={() => select(current - 1, false)}><span>← prev</span></button>

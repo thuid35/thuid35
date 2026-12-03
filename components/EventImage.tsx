@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export default function EventImage({ src, title }: { src: string; title: string }) {
+export default function EventImage({ src, title, alt }: { src: string; title: string; alt: string }) {
   const [failed, setFailed] = useState(false);
   const ref = useRef<HTMLImageElement>(null);
 
@@ -14,7 +14,7 @@ export default function EventImage({ src, title }: { src: string; title: string 
 
   return (
     <>
-      <img ref={ref} src={src} alt="" loading="lazy" hidden={failed} onError={() => setFailed(true)} />
+      <img ref={ref} src={src} alt={alt} width={800} height={600} loading="lazy" hidden={failed} onError={() => setFailed(true)} />
       <div className="fallback" hidden={!failed}>{title}</div>
     </>
   );

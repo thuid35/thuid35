@@ -1,22 +1,45 @@
 import type { Metadata, Viewport } from "next";
-import { events } from "@/lib/events";
+import { buildJsonLd } from "@/lib/jsonld";
+import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
-const title = "THUiD 35 — 2023→2026 回顧";
-const description =
-  "東海大學工業設計學系第35屆，2023–2026 四年活動回顧：大一期末展、綺想、大厝特厝、東海工設週 IDWEEK。";
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://thuid.net"),
-  title,
-  description,
-  alternates: { canonical: "https://thuid.net/" },
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: "%s — THUiD 35" },
+  description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "design",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  alternates: { canonical: "/", languages: { "zh-Hant-TW": "/" } },
   openGraph: {
-    title,
-    description,
-    url: "https://thuid.net/",
-    type: "website",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    siteName: SITE_NAME,
     locale: "zh_TW",
+    type: "website",
+    url: "/",
+  },
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
+  formatDetection: { telephone: false, address: false, email: false },
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.BING_SITE_VERIFICATION
+      ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } }
+      : {}),
   },
 };
 
@@ -25,24 +48,7 @@ export const viewport: Viewport = {
   colorScheme: "light dark",
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      name: "THUiD 35",
-      url: "https://thuid.net/",
-      description: "東海大學工業設計學系第35屆",
-    },
-    ...events.map((ev) => ({
-      "@type": "ExhibitionEvent",
-      name: ev.title,
-      startDate: ev.dateISO,
-      location: { "@type": "Place", name: ev.venue, address: "臺中市, 東海大學" },
-      url: ev.url,
-    })),
-  ],
-};
+const jsonLd = buildJsonLd();
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
