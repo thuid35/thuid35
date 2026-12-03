@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "thuid-next",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["next", "start", "-p", "8736"],
+      "port": 8736
+    }
+  ]
+}
