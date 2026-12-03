@@ -24,7 +24,7 @@ export function buildJsonLd() {
         "@id": `${SITE_URL}/#org`,
         name: "THUiD 35 — 東海大學工業設計學系第35屆",
         url: `${SITE_URL}/`,
-        logo: OG_IMAGE_URL,
+        logo: `${SITE_URL}/apple-icon`,
         sameAs: [IG_URL, ...events.map((e) => e.url)],
         parentOrganization: {
           "@type": "EducationalOrganization",
