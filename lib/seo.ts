@@ -1,8 +1,8 @@
 export const SITE_URL = "https://thuid.net";
 export const SITE_NAME = "THUiD 35";
-export const SITE_TITLE = "THUiD 35 — 東海大學工業設計學系第35屆 2023–2026 活動回顧";
+export const SITE_TITLE = "THUiD 35 — 東海大學工業設計學系第35屆";
 export const SITE_DESCRIPTION =
-  "東海大學工業設計學系（東海工設）第35屆 THUiD 35 的四年活動回顧，收錄 2023 大一期末展《你說的今天，是昨天還是明天？》、2024 期末展《綺想》、2025 期中展《大厝特厝》與 2026 東海工設週 IDWEEK《孵化 INKUBATION》，一次看完展覽日期、地點與官方網站。";
+  "東海大學工業設計學系第35屆的四年活動回顧，把 2023 到 2025 年從大一期末展、期末展《綺想》、期中展《大厝特厝》到東海工設週 IDWEEK 的每一場展覽，攤開在同一張面板上。";
 export const SITE_KEYWORDS = [
   "東海大學", "東海工設", "東海大學工業設計學系", "工業設計", "THUiD", "THUiD35",
   "東海工設35屆", "期末展", "期中展", "東海工設週", "IDWEEK", "綺想", "大厝特厝",

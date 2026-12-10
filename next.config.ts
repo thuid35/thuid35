@@ -12,8 +12,8 @@ const csp = [
   "default-src 'self'",
   // Next.js injects inline bootstrap scripts; nonces would force dynamic rendering.
   `script-src 'self' 'unsafe-inline' ${gtm}`,
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
   `img-src 'self' data: ${imageHosts} ${ga}`,
   `connect-src 'self' ${ga}`,
   `frame-src ${gtm}`,
@@ -39,6 +39,8 @@ const nextConfig: NextConfig = {
   // The site uses plain <img>; turning the optimizer off removes /_next/image
   // (a DoS target and the entry point of 2026's image-related RCE/SSRF advisories).
   images: { unoptimized: true },
+  // Inline the (small) global CSS into the HTML so it is not a render-blocking request.
+  experimental: { inlineCss: true },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

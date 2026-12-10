@@ -7,7 +7,7 @@ export default function Hero() {
             <span aria-hidden="true">THUiD</span>
             <span className="colon" aria-hidden="true"><i></i><i></i></span>
             <span aria-hidden="true">35</span>
-            <span className="sr-only">THUiD 35 — 東海大學工業設計學系第35屆 2023–2026 活動回顧</span>
+            <span className="sr-only">THUiD 35 — 東海大學工業設計學系第35屆</span>
           </h1>
         </div>
         <div className="hero-grid">

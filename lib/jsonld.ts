@@ -1,7 +1,17 @@
 import { events } from "@/lib/events";
 import {
-  DEPT_URL, IG_URL, OG_IMAGE_URL, SITE_DESCRIPTION, SITE_TITLE, SITE_URL, UNIVERSITY_URL,
+  DEPT_URL, IG_URL, OG_IMAGE_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, UNIVERSITY_URL,
 } from "@/lib/seo";
+
+/** Serializes JSON-LD for a <script> tag, escaping anything that could close the tag. */
+export function serializeJsonLd(data: unknown) {
+  return JSON.stringify(data)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(new RegExp("\\u2028", "g"), "\\u2028")
+    .replace(new RegExp("\\u2029", "g"), "\\u2029");
+}
 
 const LANG = "zh-Hant-TW";
 
@@ -13,8 +23,9 @@ export function buildJsonLd() {
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
-        name: "THUiD 35",
-        alternateName: ["THUiD35", "東海工設35屆", "東海大學工業設計學系第35屆"],
+        // Site name Google shows in search results (instead of the bare domain).
+        name: SITE_NAME,
+        alternateName: ["THUiD", "東海工設 35"],
         url: `${SITE_URL}/`,
         inLanguage: LANG,
         publisher: { "@id": `${SITE_URL}/#org` },
