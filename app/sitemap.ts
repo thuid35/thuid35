@@ -28,5 +28,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ? [`${SITE_URL}${ev.archivePath}/opengraph-image`]
         : [`${SITE_URL}${ev.image}`, `${SITE_URL}${ev.archivePath}/opengraph-image`],
     })),
+    {
+      url: `${SITE_URL}/about`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${SITE_URL}/contact`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.6,
+    },
+    {
+      url: `${SITE_URL}/privacy`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
   ];
 }

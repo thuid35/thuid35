@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { events } from "./lib/events";
+import { AI_CONTENT_SIGNAL, AI_LINK_HEADER } from "./lib/seo";
 
 // Google Tag Manager + GA4 endpoints.
 const gtm = "https://www.googletagmanager.com";
@@ -29,6 +30,8 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  { key: "Content-Signal", value: AI_CONTENT_SIGNAL },
+  { key: "Link", value: AI_LINK_HEADER },
 ];
 
 const immutableCache = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];

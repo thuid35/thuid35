@@ -40,6 +40,9 @@ export const OG_IMAGE_URL = `${SITE_URL}/opengraph-image`;
 export const LOGO_IMAGE_URL = `${SITE_URL}/apple-icon`;
 export const IG_URL = "https://www.instagram.com/thuid.35/";
 export const DEPT_URL = "https://id.thu.edu.tw/";
+export const DEPT_EMAIL = "id@thu.edu.tw";
+export const DEPT_PHONE = "+886-4-2359-0492";
+export const DEPT_PHONE_DISPLAY = "(04) 2359-0492";
 export const UNIVERSITY_URL = "https://www.thu.edu.tw/";
 export const UNIVERSITY_WIKI_URL = "https://zh.wikipedia.org/wiki/%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8";
 
@@ -51,6 +54,9 @@ export const VENUE_POSTAL_CODE = "407224";
 export const VENUE_COUNTRY = "TW";
 export const VENUE_ADDRESS = VENUE_STREET;
 export const VENUE_FULL_ADDRESS = `${VENUE_POSTAL_CODE} ${VENUE_REGION}${VENUE_LOCALITY}${VENUE_STREET}`;
+
+export const AI_CONTENT_SIGNAL = "search=yes, ai-input=yes, ai-train=yes";
+export const AI_LINK_HEADER = `<${SITE_URL}/llms.txt>; rel="describedby"; type="text/plain", <${SITE_URL}/sitemap.xml>; rel="sitemap"; type="application/xml"`;
 
 export type FaqItem = {
   question: string;
@@ -88,6 +94,8 @@ export const CRAWLERS = [
   "YandexBot",
   "Baiduspider",
   "Google-Extended",
+  "Google-CloudVertexBot",
+  "Gemini-Deep-Research",
   "GPTBot",
   "OAI-SearchBot",
   "ChatGPT-User",
@@ -103,11 +111,19 @@ export const CRAWLERS = [
   "Amazonbot",
   "meta-externalagent",
   "Meta-ExternalFetcher",
+  "FacebookBot",
   "DuckAssistBot",
   "cohere-ai",
+  "cohere-training-data-crawler",
   "MistralAI-User",
   "YouBot",
   "Bytespider",
+  "AI2Bot",
+  "Diffbot",
+  "Timpibot",
+  "Webzio-Extended",
+  "Manus-User",
+  "Devin",
   "facebookexternalhit",
   "Twitterbot",
   "LinkedInBot",

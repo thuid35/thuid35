@@ -32,9 +32,12 @@ export default function Footer() {
               ))}
             </ul>
           </nav>
-          <nav aria-label="東海大學與系所相關連結">
+          <nav aria-label="東海大學與本站資訊連結">
             <p className="footer-heading">links</p>
             <ul>
+              <li><Link href="/about">about<span className="sr-only"> 關於東海大學工設系第35屆</span></Link></li>
+              <li><Link href="/contact">contact<span className="sr-only"> 聯絡與參觀資訊</span></Link></li>
+              <li><Link href="/privacy">privacy<span className="sr-only"> 隱私權與資料使用聲明</span></Link></li>
               <li>
                 <a href={UNIVERSITY_URL} target="_blank" rel="noopener">
                   thu.edu.tw <span aria-hidden="true">↗</span>

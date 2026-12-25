@@ -1,5 +1,7 @@
 import { events, type EventItem } from "@/lib/events";
 import {
+  DEPT_EMAIL,
+  DEPT_PHONE,
   DEPT_URL,
   FAQ_ITEMS,
   IG_URL,
@@ -51,6 +53,16 @@ const postalAddress = {
   addressCountry: VENUE_COUNTRY,
 };
 
+const departmentContactPoint = {
+  "@type": "ContactPoint",
+  contactType: "department office",
+  email: DEPT_EMAIL,
+  telephone: DEPT_PHONE,
+  url: `${SITE_URL}/contact`,
+  areaServed: "TW",
+  availableLanguage: ["zh-Hant", "en"],
+};
+
 function buildSharedEntities(includedEvents: EventItem[], includeNavParts = false) {
   return [
     {
@@ -88,7 +100,10 @@ function buildSharedEntities(includedEvents: EventItem[], includeNavParts = fals
         "Department of Industrial Design, Tunghai University",
       ],
       url: DEPT_URL,
+      email: DEPT_EMAIL,
+      telephone: DEPT_PHONE,
       address: postalAddress,
+      contactPoint: departmentContactPoint,
       parentOrganization: { "@id": universityId },
     },
     {
@@ -112,7 +127,29 @@ function buildSharedEntities(includedEvents: EventItem[], includeNavParts = fals
         "Tunghai University Industrial Design 35th",
       ],
       description: SITE_DESCRIPTION,
+      knowsAbout: [
+        "工業設計",
+        "展覽回顧",
+        "產品設計",
+        "展場規劃",
+        "互動藝術",
+        "3D 列印",
+        "東海工設週 IDWEEK",
+      ],
       url: `${SITE_URL}/`,
+      email: DEPT_EMAIL,
+      telephone: DEPT_PHONE,
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          contactType: "public relations",
+          url: `${SITE_URL}/contact`,
+          email: DEPT_EMAIL,
+          telephone: DEPT_PHONE,
+          areaServed: "TW",
+          availableLanguage: ["zh-Hant", "en"],
+        },
+      ],
       logo: {
         "@type": "ImageObject",
         url: LOGO_IMAGE_URL,
@@ -129,7 +166,9 @@ function buildSharedEntities(includedEvents: EventItem[], includeNavParts = fals
       address: postalAddress,
       location: { "@id": venueId },
       parentOrganization: { "@id": deptId },
-      event: includedEvents.map((ev) => ({ "@id": eventId(ev) })),
+      ...(includedEvents.length > 0
+        ? { event: includedEvents.map((ev) => ({ "@id": eventId(ev) })) }
+        : {}),
     },
   ];
 }
@@ -312,6 +351,60 @@ export function buildEventJsonLd(ev: EventItem) {
         ],
       },
       buildExhibitionEventNode(ev),
+    ],
+  };
+}
+
+export function buildInfoPageJsonLd({
+  type,
+  path,
+  title,
+  description,
+}: {
+  type: "AboutPage" | "ContactPage" | "WebPage";
+  path: string;
+  title: string;
+  description: string;
+}) {
+  const url = `${SITE_URL}${path}`;
+  const pageId = `${url}/#webpage`;
+  const breadcrumbId = `${url}/#breadcrumb`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      ...buildSharedEntities([], false),
+      {
+        "@type": type,
+        "@id": pageId,
+        url,
+        name: `${title}｜${SITE_NAME}`,
+        description,
+        datePublished: SITE_PUBLISHED_ISO,
+        dateModified: SITE_LAST_MODIFIED_ISO,
+        isPartOf: { "@id": websiteId },
+        about: [{ "@id": orgId }, { "@id": deptId }, { "@id": universityId }],
+        inLanguage: LANG,
+        breadcrumb: { "@id": breadcrumbId },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": breadcrumbId,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: SITE_NAME,
+            item: `${SITE_URL}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: title,
+            item: url,
+          },
+        ],
+      },
     ],
   };
 }
