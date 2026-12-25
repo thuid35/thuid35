@@ -137,8 +137,9 @@ function buildSharedEntities(includedEvents: EventItem[], includeNavParts = fals
 function buildExhibitionEventNode(ev: EventItem) {
   const archiveUrl = `${SITE_URL}${ev.archivePath}`;
   const ogImage = `${archiveUrl}/opengraph-image`;
+  const localRasterImage = `${SITE_URL}${ev.image}`;
   // Google Rich Results requires raster images (PNG/JPEG/WebP), not SVG.
-  const images = ev.imageIsSvg ? [ogImage, OG_IMAGE_URL] : [ev.image, ogImage];
+  const images = ev.imageIsSvg ? [ogImage, OG_IMAGE_URL] : [localRasterImage, ogImage];
 
   return {
     "@type": "ExhibitionEvent",

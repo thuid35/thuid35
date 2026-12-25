@@ -6,14 +6,14 @@ export function GoogleTagManagers({ ids }: { ids: string[] }) {
   if (ids.length === 0) return null;
   return (
     <>
-      <Script id="gtm-init" strategy="afterInteractive">
+      <Script id="gtm-init" strategy="lazyOnload">
         {`window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});`}
       </Script>
       {ids.map((id) => (
         <Script
           key={id}
           id={`gtm-${id}`}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           src={`https://www.googletagmanager.com/gtm.js?id=${id}`}
         />
       ))}

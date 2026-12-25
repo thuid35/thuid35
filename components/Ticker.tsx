@@ -5,7 +5,7 @@ function Row() {
   return (
     <div>
       {[0, 1, 2].map((i) => (
-        <span className="ticker-group" key={i}>{text}</span>
+        <span className="ticker-group" data-text={text} key={i} />
       ))}
     </div>
   );

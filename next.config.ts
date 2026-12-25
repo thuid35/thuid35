@@ -1,9 +1,6 @@
 import type { NextConfig } from "next";
 import { events } from "./lib/events";
 
-// Event sub-sites whose key visuals are hot-linked on the page.
-const imageHosts = events.map((ev) => new URL(ev.url).origin).join(" ");
-
 // Google Tag Manager + GA4 endpoints.
 const gtm = "https://www.googletagmanager.com";
 const ga = "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com";
@@ -14,7 +11,7 @@ const csp = [
   `script-src 'self' 'unsafe-inline' ${gtm}`,
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
-  `img-src 'self' data: ${imageHosts} ${ga}`,
+  `img-src 'self' data: ${ga}`,
   `connect-src 'self' ${ga}`,
   `frame-src ${gtm}`,
   "object-src 'none'",
@@ -34,15 +31,27 @@ const securityHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
+const immutableCache = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // The site uses plain <img>; turning the optimizer off removes /_next/image
-  // (a DoS target and the entry point of 2026's image-related RCE/SSRF advisories).
+  // The site uses pre-optimized static WebP/SVG assets with plain <img>; turning the optimizer
+  // off removes /_next/image (a DoS/SSRF attack surface) while preserving fast local delivery.
   images: { unoptimized: true },
   // Inline the (small) global CSS into the HTML so it is not a render-blocking request.
   experimental: { inlineCss: true },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/images/:path*", headers: immutableCache },
+      { source: "/icon.svg", headers: immutableCache },
+      { source: "/favicon.ico", headers: immutableCache },
+      { source: "/apple-icon", headers: immutableCache },
+      { source: "/opengraph-image", headers: immutableCache },
+      { source: "/twitter-image", headers: immutableCache },
+      { source: "/events/:id/opengraph-image", headers: immutableCache },
+      { source: "/events/:id/twitter-image", headers: immutableCache },
+    ];
   },
   async redirects() {
     return events.map((ev) => ({

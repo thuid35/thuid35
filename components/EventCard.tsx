@@ -18,6 +18,8 @@ export default function EventCard({ ev, total }: { ev: EventItem; total: number 
           src={ev.image}
           title={ev.title}
           alt={`${ev.title}（${ev.id} 東海大學工設系${ev.typeZh}）主視覺`}
+          width={ev.imageWidth}
+          height={ev.imageHeight}
         />
       </div>
       <p className="tag">{ev.type}</p>
@@ -39,7 +41,7 @@ export default function EventCard({ ev, total }: { ev: EventItem; total: number 
       </dl>
       <a className="btn btn-year" href={ev.url} target="_blank" rel="noopener">
         <span>{ev.host}</span>
-        <span className="sr-only"> — 前往東海大學工設系{ev.typeZh}《{ev.title}》官方網站</span>
+        <span className="sr-only"> — 開啟 {ev.id} {ev.typeZh}《{ev.title}》官網</span>
         <span className="arrow" aria-hidden="true">↗</span>
       </a>
     </article>

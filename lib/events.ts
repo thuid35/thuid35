@@ -23,6 +23,8 @@ export type EventItem = {
   endISO: string;
   venue: string;
   image: string;
+  imageWidth: number;
+  imageHeight: number;
   imageIsSvg?: boolean;
   keywords: string[];
 };
@@ -44,7 +46,7 @@ export const events: EventItem[] = [
     subtitle: "Today, Yesterday, Tomorrow",
     sitelinkTitle: "2023 大一期末展《你說的今天，是昨天還是明天？》",
     sitelinkDescription:
-      "東海大學工設系第35屆 2023 回顧網站：2024.01.06–01.12 於東海大學工業設計系館 ID101 展出，附 2023ex.thuid.net 官方網站入口。",
+      "東海大學工設系第35屆 2023 大一期末展《你說的今天，是昨天還是明天？》：2024.01.06–01.12 於系館 ID101 展出，附官網入口。",
     slogan: "#工設就是沒日沒夜 —— 既然搞不清楚現在到底是哪天，那就今天昨天明天都來看。",
     summary:
       "東海大學工業設計學系（東海大學工設系）第35屆大一期末展《你說的今天，是昨天還是明天？》（Today, Yesterday, Tomorrow），於 2024 年 1 月 6 日至 1 月 12 日在東海大學工業設計系館 ID101 展出，記錄工設系新生沒日沒夜投入基礎設計與實作的第一場展覽。",
@@ -52,7 +54,9 @@ export const events: EventItem[] = [
     dateISO: "2024-01-06",
     endISO: "2024-01-12",
     venue: "東海大學工業設計系館 ID101",
-    image: "https://2023ex.thuid.net/assets/mid_logo.png",
+    image: "/images/events/2023.webp",
+    imageWidth: 960,
+    imageHeight: 540,
     keywords: [
       "東海大學",
       "東海大學工設系",
@@ -80,7 +84,7 @@ export const events: EventItem[] = [
     subtitle: "Whimsy",
     sitelinkTitle: "2024 期末展《綺想 Whimsy》",
     sitelinkDescription:
-      "東海大學工設系第35屆 2024 回顧網站：2025.01.02–01.09 於東海大學工業設計系館展出，呈現對未來的瘋狂想像，附 2024ex.thuid.net 入口。",
+      "東海大學工設系第35屆 2024 期末展《綺想 Whimsy》：2025.01.02–01.09 於東海大學工業設計系館展出，呈現對未來的瘋狂想像。",
     slogan: "這是對於未來，我們的瘋狂想法。",
     summary:
       "東海大學工業設計學系（東海大學工設系）第35屆期末展《綺想 Whimsy》，於 2025 年 1 月 2 日至 1 月 9 日在東海大學工業設計系館展出，以「這是對於未來，我們的瘋狂想法。」為主題，展現工設系學生對未來產品與生活型態的想像與實驗。",
@@ -88,7 +92,9 @@ export const events: EventItem[] = [
     dateISO: "2025-01-02",
     endISO: "2025-01-09",
     venue: "東海大學工業設計系館",
-    image: "https://2024ex.thuid.net/assets/img/heart_fixed.png",
+    image: "/images/events/2024.webp",
+    imageWidth: 800,
+    imageHeight: 800,
     keywords: [
       "東海大學",
       "東海大學工設系",
@@ -116,7 +122,7 @@ export const events: EventItem[] = [
     subtitle: "Home, Redefined",
     sitelinkTitle: "2025 期中展《大厝特厝》",
     sitelinkDescription:
-      "東海大學工設系第35屆 2025 期中展《大厝特厝 Home, Redefined》回顧網站：2025.05.17–05.23 於東海大學工設館 102 教室展出，附 2025ex.thuid.net 入口。",
+      "東海大學工設系第35屆 2025 期中展《大厝特厝 Home, Redefined》：2025.05.17–05.23 於工設館 102 教室展出，重新定義家與生活。",
     slogan: "用設計改變家的定義，用未來重新詮釋生活。",
     summary:
       "東海大學工業設計學系（東海大學工設系）第35屆期中展《大厝特厝 Home, Redefined》，於 2025 年 5 月 17 日至 5 月 23 日在東海大學工設館 102 教室舉辦，透過工業設計視角重新思考居住空間與家的定義，詮釋未來生活樣貌。",
@@ -124,7 +130,9 @@ export const events: EventItem[] = [
     dateISO: "2025-05-17",
     endISO: "2025-05-23",
     venue: "東海大學工設館 102 教室",
-    image: "https://2025ex.thuid.net/logo/big_logo.svg",
+    image: "/images/events/2025.svg",
+    imageWidth: 800,
+    imageHeight: 600,
     imageIsSvg: true,
     keywords: [
       "東海大學",
@@ -153,7 +161,7 @@ export const events: EventItem[] = [
     subtitle: "THU IDWEEK",
     sitelinkTitle: "2026 東海工設週《孵化 INKUBATION》",
     sitelinkDescription:
-      "東海大學工設系第35屆 2026 東海工設週 IDWEEK 回顧網站：2025.12.23–12.29 於 ID105 展出，涵蓋工業設計、互動藝術與 3D 列印，附 idweek.thuid.net 入口。",
+      "東海大學工設系第35屆 2026 東海工設週《孵化 INKUBATION》：2025.12.23–12.29 於 ID105 展出，涵蓋工業設計、互動藝術與 3D 列印。",
     slogan: "孕育・校驗・重生 —— 工業設計、展場規劃、互動藝術、產品設計、3D 列印。",
     summary:
       "東海大學工業設計學系（東海大學工設系）第35屆東海工設週 THU IDWEEK《孵化 INKUBATION》，於 2025 年 12 月 23 日至 12 月 29 日在東海大學工業設計系館 ID105 登場，集結工業設計、展場規劃、互動藝術、產品設計與 3D 列印等多元創作能量。",
@@ -161,7 +169,9 @@ export const events: EventItem[] = [
     dateISO: "2025-12-23",
     endISO: "2025-12-29",
     venue: "東海大學工業設計系館 ID105",
-    image: "https://idweek.thuid.net/images_background/main_background.png",
+    image: "/images/events/2026.webp",
+    imageWidth: 800,
+    imageHeight: 1121,
     keywords: [
       "東海大學",
       "東海大學工設系",

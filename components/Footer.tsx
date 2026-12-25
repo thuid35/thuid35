@@ -8,8 +8,9 @@ export default function Footer() {
       <div className="footer-inner">
         <div className="footer-grid">
           <div>
-            <Link className="logo" href="/" aria-label="THUiD 35 東海大學工設系第35屆 首頁">
+            <Link className="logo" href="/" aria-label="THUiD 35 返回首頁">
               THUiD<span className="px" aria-hidden="true"></span>35
+              <span className="sr-only"> 返回首頁</span>
             </Link>
             <p>東海大學工業設計學系（東海大學工設系）第35屆</p>
           </div>
@@ -20,11 +21,12 @@ export default function Footer() {
                 <li key={ev.id}>
                   <Link href={ev.archivePath}>
                     {ev.id} {ev.title}
+                    <span className="sr-only"> 檔案</span>
                   </Link>
                   {" · "}
                   <a href={ev.url} target="_blank" rel="noopener">
                     {ev.host} <span aria-hidden="true">↗</span>
-                    <span className="sr-only"> 東海大學工設系{ev.typeZh}《{ev.title}》官方網站</span>
+                    <span className="sr-only"> {ev.id} 子網域</span>
                   </a>
                 </li>
               ))}
@@ -36,19 +38,19 @@ export default function Footer() {
               <li>
                 <a href={UNIVERSITY_URL} target="_blank" rel="noopener">
                   thu.edu.tw <span aria-hidden="true">↗</span>
-                  <span className="sr-only"> 東海大學官方網站</span>
+                  <span className="sr-only"> 東海大學網站</span>
                 </a>
               </li>
               <li>
                 <a href={DEPT_URL} target="_blank" rel="noopener">
                   id.thu.edu.tw <span aria-hidden="true">↗</span>
-                  <span className="sr-only"> 東海大學工業設計學系（東海大學工設系）官方網站</span>
+                  <span className="sr-only"> 東海大學工業設計學系系網</span>
                 </a>
               </li>
               <li>
                 <a href={IG_URL} target="_blank" rel="noopener">
                   instagram <span aria-hidden="true">↗</span>
-                  <span className="sr-only"> THUiD 35 官方 Instagram</span>
+                  <span className="sr-only"> @thuid.35 社群</span>
                 </a>
               </li>
             </ul>

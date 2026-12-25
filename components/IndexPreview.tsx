@@ -79,16 +79,21 @@ export default function IndexPreview() {
                 key={ev.id}
                 src={ev.image}
                 title={ev.title}
-                alt={`${ev.title}（${ev.id} 東海大學工設系${ev.typeZh}）主視覺`}
+                alt={`${ev.title}（${ev.id} 東海大學工設系${ev.typeZh}）索引預覽`}
+                width={ev.imageWidth}
+                height={ev.imageHeight}
               />
             </div>
             <div className="preview-body">
               <p className="mono">{ev.id} / {ev.type} <span className="px" aria-hidden="true"></span></p>
-              <h3 className="preview-title">
-                <Link className="ev-title-link" href={ev.archivePath}>{ev.title}</Link>
-              </h3>
+              <p className="preview-title">
+                <Link className="ev-title-link" href={ev.archivePath}>
+                  {ev.title}
+                  <span className="sr-only">（網站索引預覽）</span>
+                </Link>
+              </p>
               <p className="muted">{ev.subtitle} · {ev.typeZh}</p>
-              <p className="muted">{ev.slogan}</p>
+              <p className="muted">{ev.summary}</p>
               <p className="mono small">
                 <time dateTime={`${ev.dateISO}/${ev.endISO}`}>{ev.dateText}</time> / {ev.venue}
               </p>
@@ -98,7 +103,7 @@ export default function IndexPreview() {
               <button type="button" className="btn btn-secondary" onClick={() => select(current + 1, false)}><span>Next →</span></button>
               <a className="btn btn-primary" href={ev.url} target="_blank" rel="noopener">
                 <span>{ev.host}</span>
-                <span className="sr-only"> — 前往東海大學工設系{ev.typeZh}《{ev.title}》官方網站</span>
+                <span className="sr-only"> — 立即造訪 {ev.title} 展覽網站</span>
                 <span className="arrow" aria-hidden="true">↗</span>
               </a>
             </div>

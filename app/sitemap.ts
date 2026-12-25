@@ -6,6 +6,10 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(SITE_LAST_MODIFIED_ISO);
+  const homeRasterImages = [
+    OG_IMAGE_URL,
+    ...events.filter((ev) => !ev.imageIsSvg).map((ev) => `${SITE_URL}${ev.image}`),
+  ];
 
   return [
     {
@@ -13,14 +17,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "monthly",
       priority: 1,
-      images: [OG_IMAGE_URL],
+      images: homeRasterImages,
     },
     ...events.map((ev) => ({
       url: `${SITE_URL}${ev.archivePath}`,
       lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.9,
-      images: [`${SITE_URL}${ev.archivePath}/opengraph-image`],
+      images: ev.imageIsSvg
+        ? [`${SITE_URL}${ev.archivePath}/opengraph-image`]
+        : [`${SITE_URL}${ev.image}`, `${SITE_URL}${ev.archivePath}/opengraph-image`],
     })),
   ];
 }

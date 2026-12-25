@@ -23,9 +23,12 @@ export default function Timeline() {
             <li className="tl-item reveal" style={colorStyle(ev)} key={ev.id}>
               <span className="tl-node" aria-hidden="true"></span>
               <p className="mono"><time dateTime={`${ev.dateISO}/${ev.endISO}`}>{ev.dateText}</time></p>
-              <h3>
-                <Link className="ev-title-link" href={ev.archivePath}>{ev.title}</Link>
-              </h3>
+              <p className="tl-title">
+                <Link className="ev-title-link" href={ev.archivePath}>
+                  {ev.title}
+                  <span className="sr-only">（{ev.id} 時間軸紀錄）</span>
+                </Link>
+              </p>
               <p className="mono muted">{ev.type} · {ev.typeZh}</p>
             </li>
           ))}

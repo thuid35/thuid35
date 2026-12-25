@@ -3,12 +3,9 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GoogleTagManagers, GoogleTagManagersNoScript } from "@/components/GoogleTagManagers";
 import { ANALYTICS_ENABLED, GTM_IDS } from "@/lib/analytics";
-import { events } from "@/lib/events";
 import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo";
 import { jetbrainsMono, monaSans } from "./fonts";
 import "./globals.css";
-
-const eventOrigins = Array.from(new Set(events.map((ev) => new URL(ev.url).origin)));
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -77,9 +74,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
-        {eventOrigins.map((origin) => (
-          <link key={origin} rel="dns-prefetch" href={origin} />
-        ))}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');" }} />
       </head>
       <body>

@@ -139,6 +139,8 @@ export default async function EventArchivePage({
                   src={ev.image}
                   title={ev.title}
                   alt={`${ev.title}（${ev.id} 東海大學工設系${ev.typeZh}）主視覺`}
+                  width={ev.imageWidth}
+                  height={ev.imageHeight}
                   eager
                 />
               </div>

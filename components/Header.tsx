@@ -55,15 +55,16 @@ export default function Header({ isSubpage = false }: { isSubpage?: boolean }) {
       <div className="header-row">
         <Link className="logo" href="/" aria-label="東海大學工設系第35屆 THUiD 35 首頁">
           THUiD<span className="px" aria-hidden="true"></span>35
+          <span className="sr-only"> 首頁</span>
         </Link>
         <div className="header-actions">
           <a className="link-sub" href={DEPT_URL} target="_blank" rel="noopener">
             id.thu.edu.tw <span aria-hidden="true">↗</span>
-            <span className="sr-only"> 東海大學工業設計學系（東海大學工設系）官方網站</span>
+            <span className="sr-only"> 東海大學工設系官網</span>
           </a>
           <a className="btn btn-primary btn-sm" href={IG_URL} target="_blank" rel="noopener">
             <span>instagram</span>
-            <span className="sr-only"> THUiD 35 東海大學工設系第35屆官方帳號</span>
+            <span className="sr-only"> THUiD 35 官方 IG</span>
             <span className="arrow" aria-hidden="true">↗</span>
           </a>
         </div>

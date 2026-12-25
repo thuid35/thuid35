@@ -6,11 +6,15 @@ export default function EventImage({
   src,
   title,
   alt,
+  width = 800,
+  height = 600,
   eager = false,
 }: {
   src: string;
   title: string;
   alt: string;
+  width?: number;
+  height?: number;
   eager?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
@@ -28,8 +32,8 @@ export default function EventImage({
         ref={ref}
         src={src}
         alt={alt}
-        width={800}
-        height={600}
+        width={width}
+        height={height}
         loading={eager ? "eager" : "lazy"}
         decoding="async"
         fetchPriority={eager ? "high" : undefined}

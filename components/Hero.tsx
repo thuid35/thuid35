@@ -7,7 +7,7 @@ export default function Hero() {
             <span>THUiD</span>
             <span className="colon" aria-hidden="true"><i></i><i></i></span>
             <span>35</span>
-            <span className="sr-only"> — 東海大學工設系第35屆（東海大學工業設計學系）2023–2026 展覽回顧</span>
+            <span className="sr-only"> 東海大學工設系第35屆 展覽回顧</span>
           </h1>
         </div>
         <div className="hero-grid">
@@ -17,7 +17,7 @@ export default function Hero() {
           </div>
           <div className="hero-cell">
             <p className="hero-intro">
-              東海大學工業設計學系（東海大學工設系）第 35 屆，從大一期末展到東海工設週，四年、四場展覽、一個班。把我們走過的每一場活動，一次攤開在同一張面板上。
+              THUiD 35 是東海大學工設系第35屆（東海大學工業設計學系）的展覽回顧，從大一期末展到東海工設週，四年、四場展覽、一個班，一次攤開在同一張面板上。
             </p>
             <div className="hero-cta">
               <a className="btn btn-primary" href="#review"><span>瀏覽回顧面板</span><span className="arrow" aria-hidden="true">↓</span></a>
