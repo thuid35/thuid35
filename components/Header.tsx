@@ -53,7 +53,7 @@ export default function Header({ isSubpage = false }: { isSubpage?: boolean }) {
   return (
     <header className="site-header">
       <div className="header-row">
-        <Link className="logo" href="/" aria-label="THUiD 35 東海大學工設系第35屆 首頁">
+        <Link className="logo" href="/" aria-label="東海大學工設系第35屆 THUiD 35 首頁">
           THUiD<span className="px" aria-hidden="true"></span>35
         </Link>
         <div className="header-actions">

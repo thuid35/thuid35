@@ -80,7 +80,7 @@ export default async function EventArchivePage({
           <div className="wrap">
             <nav className="breadcrumb" aria-label="麵包屑導覽">
               <ol>
-                <li><Link href="/">東海大學工設系第35屆 THUiD 35</Link></li>
+                <li><Link href="/">東海大學工設系第35屆</Link></li>
                 <li><Link href="/#review">四年活動回顧</Link></li>
                 <li aria-current="page">{ev.id} {ev.typeZh}：{ev.title}</li>
               </ol>

@@ -4,8 +4,8 @@ import { SITE_DESCRIPTION } from "@/lib/seo";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "THUiD 35 — 東海大學工設系第35屆活動回顧",
-    short_name: "THUiD 35",
+    name: "東海大學工設系第35屆 — THUiD 35 活動回顧",
+    short_name: "東海工設35屆",
     description: SITE_DESCRIPTION,
     start_url: "/",
     display: "browser",

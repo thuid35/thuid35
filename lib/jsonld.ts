@@ -56,7 +56,7 @@ function buildSharedEntities() {
       "@type": "WebSite",
       "@id": websiteId,
       name: SITE_NAME,
-      alternateName: ["東海大學工設系 THUiD 35", "東海工設 35", "東海工設35屆", "THUiD35"],
+      alternateName: ["THUiD 35", "東海工設 35", "東海大學工業設計學系第35屆", "THUiD35"],
       url: `${SITE_URL}/`,
       inLanguage: LANG,
       publisher: { "@id": orgId },
@@ -102,7 +102,7 @@ function buildSharedEntities() {
     {
       "@type": "Organization",
       "@id": orgId,
-      name: "THUiD 35 — 東海大學工業設計學系第35屆",
+      name: `${SITE_NAME}（THUiD 35）`,
       alternateName: [
         "東海大學工設系第35屆",
         "東海大學工業設計學系第35屆",
@@ -212,7 +212,7 @@ export function buildJsonLd() {
           {
             "@type": "ListItem",
             position: 1,
-            name: "東海大學工設系第35屆 THUiD 35",
+            name: SITE_NAME,
             item: `${SITE_URL}/`,
           },
         ],
@@ -297,7 +297,7 @@ export function buildEventJsonLd(ev: EventItem) {
           {
             "@type": "ListItem",
             position: 1,
-            name: "東海大學工設系第35屆 THUiD 35",
+            name: SITE_NAME,
             item: `${SITE_URL}/`,
           },
           {
