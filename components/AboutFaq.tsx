@@ -39,42 +39,40 @@ export default function AboutFaq() {
               </p>
             </div>
 
-            <div className="meta-card reveal">
-              <dl className="meta-list">
-                <div>
-                  <dt>university</dt>
-                  <dd>
-                    <a className="inline-link" href={UNIVERSITY_URL} target="_blank" rel="noopener">
-                      東海大學 Tunghai University&#160;↗
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt>department</dt>
-                  <dd>
-                    <a className="inline-link" href={DEPT_URL} target="_blank" rel="noopener">
-                      東海大學工業設計學系（東海大學工設系）&#160;↗
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt>cohort</dt>
-                  <dd>第 35 屆 / THUiD 35（2023 → 2026）</dd>
-                </div>
-                <div>
-                  <dt>venue</dt>
-                  <dd>{VENUE_FULL_ADDRESS}</dd>
-                </div>
-                <div>
-                  <dt>community</dt>
-                  <dd>
-                    <a className="inline-link" href={IG_URL} target="_blank" rel="noopener">
-                      Instagram @thuid.35&#160;↗
-                    </a>
-                  </dd>
-                </div>
-              </dl>
-            </div>
+            <dl className="meta-list reveal">
+              <div>
+                <dt>university</dt>
+                <dd>
+                  <a className="inline-link" href={UNIVERSITY_URL} target="_blank" rel="noopener">
+                    東海大學 Tunghai University&#160;↗
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>department</dt>
+                <dd>
+                  <a className="inline-link" href={DEPT_URL} target="_blank" rel="noopener">
+                    東海大學工業設計學系（東海大學工設系）&#160;↗
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>cohort</dt>
+                <dd>第 35 屆 / THUiD 35（2023 → 2026）</dd>
+              </div>
+              <div>
+                <dt>venue</dt>
+                <dd>{VENUE_FULL_ADDRESS}</dd>
+              </div>
+              <div>
+                <dt>community</dt>
+                <dd>
+                  <a className="inline-link" href={IG_URL} target="_blank" rel="noopener">
+                    Instagram @thuid.35&#160;↗
+                  </a>
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>

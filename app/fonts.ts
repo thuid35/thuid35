@@ -1,8 +1,6 @@
-import { Instrument_Serif, JetBrains_Mono, Mona_Sans } from "next/font/google";
+import { Instrument_Serif, JetBrains_Mono, Mona_Sans, Noto_Serif_TC } from "next/font/google";
 
-// Latin fonts: self-hosted at build time by next/font (no runtime request to Google,
-// no render-blocking CSS, size-adjusted fallbacks to avoid layout shift).
-// Chinese uses the system CJK font stack defined in globals.css (no heavy CJK web font).
+// Latin display/UI fonts: self-hosted at build time by next/font.
 export const monaSans = Mona_Sans({
   subsets: ["latin"],
   weight: "variable",
@@ -15,7 +13,18 @@ export const instrumentSerif = Instrument_Serif({
   weight: "400",
   style: ["normal", "italic"],
   display: "swap",
-  variable: "--font-serif",
+  variable: "--font-serif-latin",
+});
+
+// Traditional Chinese editorial display serif for headings & exhibition titles.
+// preload: false avoids preloading dozens of unused CJK unicode-range slices;
+// browsers fetch only the exact slices matching characters on screen.
+export const notoSerifTC = Noto_Serif_TC({
+  subsets: ["latin"],
+  weight: ["500", "700"],
+  display: "swap",
+  preload: false,
+  variable: "--font-serif-tc",
 });
 
 export const jetbrainsMono = JetBrains_Mono({

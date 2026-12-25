@@ -25,34 +25,32 @@ export default function Timeline() {
           </div>
         </div>
 
-        <div className="timeline-card reveal">
-          <ol className="timeline">
-            {events.map((ev) => (
-              <li className="tl-item" style={colorStyle(ev)} key={ev.id}>
-                <span className="tl-node" aria-hidden="true" />
-                <p className="mono muted">
-                  <time dateTime={`${ev.dateISO}/${ev.endISO}`}>{ev.dateText}</time>
-                </p>
-                <p className="tl-title">
-                  <Link className="ev-title-link" href={ev.archivePath}>
-                    {ev.title}
-                    <span className="sr-only">（{ev.id} 時間軸紀錄）</span>
-                  </Link>
-                </p>
-                <p className="mono muted">{ev.type} · {ev.typeZh}</p>
-              </li>
-            ))}
-          </ol>
+        <ol className="timeline reveal">
+          {events.map((ev) => (
+            <li className="tl-item" style={colorStyle(ev)} key={ev.id}>
+              <span className="tl-node" aria-hidden="true" />
+              <p className="mono muted">
+                <time dateTime={`${ev.dateISO}/${ev.endISO}`}>{ev.dateText}</time>
+              </p>
+              <p className="tl-title">
+                <Link className="ev-title-link" href={ev.archivePath}>
+                  {ev.title}
+                  <span className="sr-only">（{ev.id} 時間軸紀錄）</span>
+                </Link>
+              </p>
+              <p className="mono muted">{ev.type} · {ev.typeZh}</p>
+            </li>
+          ))}
+        </ol>
 
-          <dl className="stats">
-            {stats.map(([num, label]) => (
-              <div className="stat" key={label}>
-                <dt className="stat-num">{num}</dt>
-                <dd className="mono" style={{ margin: 0 }}>{label}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <dl className="stats reveal">
+          {stats.map(([num, label]) => (
+            <div className="stat" key={label}>
+              <dt className="stat-num">{num}</dt>
+              <dd className="mono" style={{ margin: 0 }}>{label}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

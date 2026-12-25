@@ -7,15 +7,16 @@ export default function EventCard({ ev, total }: { ev: EventItem; total: number 
   return (
     <article className="card reveal" id={`card-${ev.id}`} data-year={ev.id} style={colorStyle(ev)} aria-labelledby={`card-${ev.id}-title`}>
       <div className="card-top">
-        <span className="mono muted">{pad(ev.index)} / {pad(total)}</span>
+        <div className="card-meta-left">
+          <p className="big-year">{ev.id}</p>
+          <span className="mono muted">{pad(ev.index)} / {pad(total)}</span>
+          <span className="tag">{ev.type}</span>
+        </div>
         <Link className="mono card-archive-link" href={ev.archivePath}>
           archive →<span className="sr-only"> 查看 {ev.id} 東海大學工設系{ev.typeZh}《{ev.title}》展覽檔案</span>
         </Link>
       </div>
-      <div className="card-year-row">
-        <p className="big-year">{ev.id}</p>
-        <span className="tag">{ev.type}</span>
-      </div>
+
       <div className="media">
         <EventImage
           src={ev.image}
@@ -25,7 +26,8 @@ export default function EventCard({ ev, total }: { ev: EventItem; total: number 
           height={ev.imageHeight}
         />
       </div>
-      <div>
+
+      <div className="card-title-group">
         <h3 className="ev-title" id={`card-${ev.id}-title`}>
           <Link className="ev-title-link" href={ev.archivePath}>{ev.title}</Link>
         </h3>
@@ -33,7 +35,9 @@ export default function EventCard({ ev, total }: { ev: EventItem; total: number 
           {ev.subtitle} <span className="ev-type-zh">· {ev.typeZh}</span>
         </p>
       </div>
+
       <p className="slogan">{ev.slogan}</p>
+
       <dl className="info">
         <div>
           <dt>date</dt>
@@ -43,11 +47,14 @@ export default function EventCard({ ev, total }: { ev: EventItem; total: number 
         </div>
         <div><dt>venue</dt><dd>{ev.venue}</dd></div>
       </dl>
-      <a className="btn btn-year" href={ev.url} target="_blank" rel="noopener">
-        <span>{ev.host}</span>
-        <span className="sr-only"> — 開啟 {ev.id} {ev.typeZh}《{ev.title}》官網</span>
-        <span className="arrow" aria-hidden="true">↗</span>
-      </a>
+
+      <div className="card-footer-row">
+        <a className="btn btn-year" href={ev.url} target="_blank" rel="noopener">
+          <span>{ev.host}</span>
+          <span className="sr-only"> — 開啟 {ev.id} {ev.typeZh}《{ev.title}》官網</span>
+          <span className="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </article>
   );
 }
