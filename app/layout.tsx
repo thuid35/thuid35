@@ -4,7 +4,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GoogleTagManagers, GoogleTagManagersNoScript } from "@/components/GoogleTagManagers";
 import { ANALYTICS_ENABLED, GTM_IDS } from "@/lib/analytics";
 import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo";
-import { jetbrainsMono, monaSans } from "./fonts";
+import { instrumentSerif, jetbrainsMono, monaSans } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -59,8 +59,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#EEEDE8" },
-    { media: "(prefers-color-scheme: dark)", color: "#111110" },
+    { media: "(prefers-color-scheme: light)", color: "#F4F4F1" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D0F13" },
   ],
   colorScheme: "light dark",
 };
@@ -69,7 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="zh-Hant-TW"
-      className={`${monaSans.variable} ${jetbrainsMono.variable}`}
+      className={`${monaSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>

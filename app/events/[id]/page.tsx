@@ -106,9 +106,9 @@ export default async function EventArchivePage({
       <a className="skip" href="#event-main">跳到主要內容</a>
       <Ticker />
       <Header isSubpage />
-      <main id="event-main">
-        <article className="section" data-year={ev.id} style={colorStyle(ev)}>
-          <div className="wrap">
+      <main id="event-main" className="archive-page">
+        <article className="container" data-year={ev.id} style={colorStyle(ev)}>
+          <div className="archive-frame">
             <nav className="breadcrumb" aria-label="麵包屑導覽">
               <ol>
                 <li><Link href="/">東海大學工設系第35屆</Link></li>

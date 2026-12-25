@@ -1,22 +1,9 @@
-const text =
-  "thuid 35th — 2023 → 2026 — four exhibitions, one class — 東海大學工業設計學系 第35屆 — ";
-
-function Row() {
-  return (
-    <div>
-      {[0, 1, 2].map((i) => (
-        <span className="ticker-group" data-text={text} key={i} />
-      ))}
-    </div>
-  );
-}
-
 export default function Ticker() {
   return (
-    <div className="ticker" aria-hidden="true">
-      <div className="ticker-track">
-        <Row />
-        <Row />
+    <div className="civic-bar" role="note" aria-label="東海大學工設系第35屆官方網站聲明">
+      <div className="civic-bar-inner">
+        <span className="civic-dot" aria-hidden="true" />
+        <span>東海大學工業設計學系第 35 屆官方展覽回顧 · Tunghai University Industrial Design 35th</span>
       </div>
     </div>
   );

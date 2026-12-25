@@ -35,15 +35,22 @@ export default function IndexPreview() {
   };
 
   return (
-    <section className="section" id="index" aria-labelledby="index-title">
-      <div className="wrap">
-        <div className="section-head reveal">
-          <h2 id="index-title">
-            <span className="slash">index/</span>
-            <span className="sub-zh">展覽網站索引</span>
-          </h2>
+    <section className="chapter" id="index" aria-labelledby="index-title">
+      <div className="container">
+        <div className="chapter-head reveal">
+          <div className="chapter-index">
+            <span className="roman" aria-hidden="true">II</span>
+            <span className="chapter-slug">exhibition-index/</span>
+          </div>
+          <div>
+            <h2 className="chapter-title" id="index-title">展覽網站索引</h2>
+            <p className="chapter-lead">
+              透過鍵盤方向鍵或點擊列表快速切換檢視各屆展覽主視覺、簡介與官方子網域入口。
+            </p>
+          </div>
         </div>
-        <div className="index-grid">
+
+        <div className="index-shell reveal">
           <div className="index-list" role="tablist" aria-label="東海大學工設系第35屆活動網站索引" aria-orientation="vertical">
             {events.map((e, k) => (
               <button
@@ -59,11 +66,15 @@ export default function IndexPreview() {
                 onClick={() => select(k, false)}
                 onKeyDown={(evt) => onTabKey(evt, k)}
               >
-                <span className="host">{e.host}</span>
-                <span className="name">{e.title}</span>
+                <span className="index-tab-text">
+                  <span className="index-tab-host">{e.host}</span>
+                  <span className="index-tab-name">{e.title}</span>
+                </span>
+                <span className="index-tab-year" aria-hidden="true">{e.id}</span>
               </button>
             ))}
           </div>
+
           <div
             className="preview"
             id="index-panel"
@@ -85,23 +96,23 @@ export default function IndexPreview() {
               />
             </div>
             <div className="preview-body">
-              <p className="mono">{ev.id} / {ev.type} <span className="px" aria-hidden="true"></span></p>
+              <p className="mono muted">{ev.id} / {ev.type} · {ev.typeZh}</p>
               <p className="preview-title">
                 <Link className="ev-title-link" href={ev.archivePath}>
                   {ev.title}
                   <span className="sr-only">（網站索引預覽）</span>
                 </Link>
               </p>
-              <p className="muted">{ev.subtitle} · {ev.typeZh}</p>
-              <p className="muted">{ev.summary}</p>
-              <p className="mono small">
+              <p className="ev-sub">{ev.subtitle}</p>
+              <p className="preview-summary">{ev.summary}</p>
+              <p className="mono muted">
                 <time dateTime={`${ev.dateISO}/${ev.endISO}`}>{ev.dateText}</time> / {ev.venue}
               </p>
             </div>
             <div className="preview-actions">
-              <button type="button" className="btn btn-secondary" onClick={() => select(current - 1, false)}><span>← prev</span></button>
-              <button type="button" className="btn btn-secondary" onClick={() => select(current + 1, false)}><span>Next →</span></button>
-              <a className="btn btn-primary" href={ev.url} target="_blank" rel="noopener">
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => select(current - 1, false)}><span>← 上一檔</span></button>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => select(current + 1, false)}><span>下一檔 →</span></button>
+              <a className="btn btn-year" href={ev.url} target="_blank" rel="noopener">
                 <span>{ev.host}</span>
                 <span className="sr-only"> — 立即造訪 {ev.title} 展覽網站</span>
                 <span className="arrow" aria-hidden="true">↗</span>

@@ -6,13 +6,16 @@ export default function EventCard({ ev, total }: { ev: EventItem; total: number 
   const pad = (n: number) => String(n).padStart(2, "0");
   return (
     <article className="card reveal" id={`card-${ev.id}`} data-year={ev.id} style={colorStyle(ev)} aria-labelledby={`card-${ev.id}-title`}>
-      <div className="stripe">
-        <span className="mono">{pad(ev.index)} / {pad(total)}</span>
+      <div className="card-top">
+        <span className="mono muted">{pad(ev.index)} / {pad(total)}</span>
         <Link className="mono card-archive-link" href={ev.archivePath}>
           archive →<span className="sr-only"> 查看 {ev.id} 東海大學工設系{ev.typeZh}《{ev.title}》展覽檔案</span>
         </Link>
       </div>
-      <p className="big-year">{ev.id}</p>
+      <div className="card-year-row">
+        <p className="big-year">{ev.id}</p>
+        <span className="tag">{ev.type}</span>
+      </div>
       <div className="media">
         <EventImage
           src={ev.image}
@@ -22,12 +25,13 @@ export default function EventCard({ ev, total }: { ev: EventItem; total: number 
           height={ev.imageHeight}
         />
       </div>
-      <p className="tag">{ev.type}</p>
       <div>
         <h3 className="ev-title" id={`card-${ev.id}-title`}>
           <Link className="ev-title-link" href={ev.archivePath}>{ev.title}</Link>
         </h3>
-        <p className="ev-sub">{ev.subtitle} · {ev.typeZh}</p>
+        <p className="ev-sub">
+          {ev.subtitle} <span className="ev-type-zh">· {ev.typeZh}</span>
+        </p>
       </div>
       <p className="slogan">{ev.slogan}</p>
       <dl className="info">

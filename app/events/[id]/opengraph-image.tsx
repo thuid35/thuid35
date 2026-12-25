@@ -22,50 +22,52 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#EEEDE8",
-          color: "#111111",
+          background: "#F4F4F1",
+          color: "#0A0D14",
           fontFamily: "sans-serif",
+          padding: 56,
         }}
       >
-        <div style={{ width: "100%", height: 24, background: ev.hex, display: "flex" }} />
         <div
           style={{
             display: "flex",
-            flexDirection: "column",
             justifyContent: "space-between",
-            flex: 1,
-            padding: "48px 64px 56px",
+            alignItems: "center",
+            borderBottom: "1px solid rgba(10,13,20,0.16)",
+            paddingBottom: 20,
+            fontSize: 22,
+            letterSpacing: 1,
+            color: "#545963",
           }}
         >
-          <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, letterSpacing: 1 }}>
-            <span>THUiD 35 / {ev.type}</span>
-            <span>thuid.net/events/{ev.id}</span>
-          </div>
+          <span>THUiD 35 · ARCHIVE {String(ev.index).padStart(2, "0")} / 04</span>
+          <span>thuid.net/events/{ev.id}</span>
+        </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            <div style={{ display: "flex", fontSize: 168, fontWeight: 800, lineHeight: 0.95, color: ev.hex }}>
-              {ev.id}
-            </div>
-            <div style={{ display: "flex", fontSize: 52, fontWeight: 700, lineHeight: 1.1 }}>
-              {ev.subtitle}
-            </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <div style={{ display: "flex", fontSize: 156, fontWeight: 800, letterSpacing: -6, lineHeight: 0.92, color: ev.hex }}>
+            {ev.id}
           </div>
+          <div style={{ display: "flex", fontSize: 54, fontWeight: 600, lineHeight: 1.1 }}>
+            {ev.subtitle}
+          </div>
+        </div>
 
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              padding: "20px 28px",
-              background: ev.hex,
-              color: ev.onHex,
-              fontSize: 28,
-              fontWeight: 600,
-            }}
-          >
-            <span>{ev.host}</span>
-            <span>{ev.dateISO} → {ev.endISO}</span>
-          </div>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            padding: "20px 28px",
+            borderRadius: 16,
+            background: ev.hex,
+            color: ev.onHex,
+            fontSize: 26,
+            fontWeight: 600,
+          }}
+        >
+          <span>{ev.host}</span>
+          <span>{ev.dateISO} → {ev.endISO}</span>
         </div>
       </div>
     ),
