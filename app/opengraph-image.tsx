@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "THUiD 35 — 東海大學工業設計學系第35屆 2023–2026 活動回顧";
+export const alt = "THUiD 35 — 東海大學工設系（東海大學工業設計學系）第35屆 2023–2026 展覽回顧";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

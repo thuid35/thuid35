@@ -1,3 +1,4 @@
+import Link from "next/link";
 import EventImage from "./EventImage";
 import { colorStyle, type EventItem } from "@/lib/events";
 
@@ -5,23 +6,41 @@ export default function EventCard({ ev, total }: { ev: EventItem; total: number 
   const pad = (n: number) => String(n).padStart(2, "0");
   return (
     <article className="card reveal" id={`card-${ev.id}`} data-year={ev.id} style={colorStyle(ev)} aria-labelledby={`card-${ev.id}-title`}>
-      <div className="stripe"><span className="mono">{pad(ev.index)} / {pad(total)}</span></div>
+      <div className="stripe">
+        <span className="mono">{pad(ev.index)} / {pad(total)}</span>
+        <Link className="mono card-archive-link" href={ev.archivePath}>
+          archive →<span className="sr-only"> 查看 {ev.id} 東海大學工設系{ev.typeZh}《{ev.title}》展覽檔案</span>
+        </Link>
+      </div>
       <p className="big-year">{ev.id}</p>
       <div className="media">
-        <EventImage src={ev.image} title={ev.title} alt={`${ev.title}（${ev.id} ${ev.typeZh}）主視覺`} />
+        <EventImage
+          src={ev.image}
+          title={ev.title}
+          alt={`${ev.title}（${ev.id} 東海大學工設系${ev.typeZh}）主視覺`}
+        />
       </div>
       <p className="tag">{ev.type}</p>
       <div>
-        <h3 className="ev-title" id={`card-${ev.id}-title`}>{ev.title}</h3>
+        <h3 className="ev-title" id={`card-${ev.id}-title`}>
+          <Link className="ev-title-link" href={ev.archivePath}>{ev.title}</Link>
+        </h3>
         <p className="ev-sub">{ev.subtitle} · {ev.typeZh}</p>
       </div>
       <p className="slogan">{ev.slogan}</p>
       <dl className="info">
-        <div><dt>date</dt><dd><time dateTime={ev.dateISO}>{ev.dateText}</time></dd></div>
+        <div>
+          <dt>date</dt>
+          <dd>
+            <time dateTime={`${ev.dateISO}/${ev.endISO}`}>{ev.dateText}</time>
+          </dd>
+        </div>
         <div><dt>venue</dt><dd>{ev.venue}</dd></div>
       </dl>
       <a className="btn btn-year" href={ev.url} target="_blank" rel="noopener">
-        <span>{ev.host}</span><span className="arrow" aria-hidden="true">↗</span>
+        <span>{ev.host}</span>
+        <span className="sr-only"> — 前往東海大學工設系{ev.typeZh}《{ev.title}》官方網站</span>
+        <span className="arrow" aria-hidden="true">↗</span>
       </a>
     </article>
   );

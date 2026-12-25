@@ -1,26 +1,27 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { IG_URL } from "@/lib/seo";
+import { events } from "@/lib/events";
+import { DEPT_URL, IG_URL } from "@/lib/seo";
 
-const links = [
-  ["#card-2023", "2023"],
-  ["#card-2024", "2024"],
-  ["#card-2025", "2025"],
-  ["#card-2026", "2026"],
+const sectionLinks = [
+  ["#review", "review"],
   ["#index", "index"],
   ["#timeline", "timeline"],
+  ["#about", "about"],
+  ["#faq", "faq"],
 ];
 
-export default function Header() {
+export default function Header({ isSubpage = false }: { isSubpage?: boolean }) {
+  const pathname = usePathname();
   const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!("IntersectionObserver" in window)) return;
-    const desktop = window.matchMedia("(min-width: 1100px)");
+    if (isSubpage || !("IntersectionObserver" in window)) return;
     const ratios: Record<string, number> = {};
-    const targets = links
+    const targets = sectionLinks
       .map(([h]) => document.getElementById(h.slice(1)))
       .filter((t): t is HTMLElement => !!t);
 
@@ -31,7 +32,6 @@ export default function Header() {
         const r = ratios[t.id] || 0;
         if (r > bestR) { best = t.id; bestR = r; }
       });
-      if (best && /^card-/.test(best) && desktop.matches) best = null; // all four cards visible at once
       setActive(best);
     };
 
@@ -45,32 +45,50 @@ export default function Header() {
       { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1], rootMargin: "-120px 0px -30% 0px" },
     );
     targets.forEach((t) => io.observe(t));
-    desktop.addEventListener("change", compute);
     return () => {
       io.disconnect();
-      desktop.removeEventListener("change", compute);
     };
-  }, []);
+  }, [isSubpage]);
 
   return (
     <header className="site-header">
       <div className="header-row">
-        <Link className="logo" href="/" aria-label="THUiD 35 首頁">
+        <Link className="logo" href="/" aria-label="THUiD 35 東海大學工設系第35屆 首頁">
           THUiD<span className="px" aria-hidden="true"></span>35
         </Link>
         <div className="header-actions">
-          <a className="link-sub" href="https://id.thu.edu.tw/" target="_blank" rel="noopener">id.thu.edu.tw ↗</a>
+          <a className="link-sub" href={DEPT_URL} target="_blank" rel="noopener">
+            id.thu.edu.tw <span aria-hidden="true">↗</span>
+            <span className="sr-only"> 東海大學工業設計學系（東海大學工設系）官方網站</span>
+          </a>
           <a className="btn btn-primary btn-sm" href={IG_URL} target="_blank" rel="noopener">
-            <span>instagram</span><span className="arrow" aria-hidden="true">↗</span>
+            <span>instagram</span>
+            <span className="sr-only"> THUiD 35 東海大學工設系第35屆官方帳號</span>
+            <span className="arrow" aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
-      <nav className="subnav" aria-label="頁面導覽">
+      <nav className="subnav" aria-label="東海大學工設系第35屆網站導覽">
         <span className="subnav-spacer" aria-hidden="true"></span>
         <ul>
-          {links.map(([href, label]) => (
+          {events.map((ev) => (
+            <li key={ev.id}>
+              <Link
+                href={ev.archivePath}
+                aria-current={pathname === ev.archivePath ? "page" : undefined}
+              >
+                {ev.id}
+                <span className="sr-only"> {ev.typeZh}《{ev.title}》回顧網站</span>
+              </Link>
+            </li>
+          ))}
+          {sectionLinks.map(([href, label]) => (
             <li key={href}>
-              <a href={href} aria-current={active === href.slice(1) ? "true" : undefined}>{label}</a>
+              {isSubpage ? (
+                <Link href={`/${href}`}>{label}</Link>
+              ) : (
+                <a href={href} aria-current={active === href.slice(1) ? "true" : undefined}>{label}</a>
+              )}
             </li>
           ))}
         </ul>

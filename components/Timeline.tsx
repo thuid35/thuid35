@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { colorStyle, events } from "@/lib/events";
 
 const stats: [string, string][] = [
@@ -12,16 +13,20 @@ export default function Timeline() {
     <section className="section" id="timeline" aria-labelledby="timeline-title">
       <div className="wrap">
         <div className="section-head reveal">
-          <h2 className="slash" id="timeline-title">timeline/</h2>
-          <p className="sub-zh">活動時間軸</p>
+          <h2 id="timeline-title">
+            <span className="slash">timeline/</span>
+            <span className="sub-zh">活動時間軸</span>
+          </h2>
         </div>
         <ol className="timeline">
           {events.map((ev) => (
             <li className="tl-item reveal" style={colorStyle(ev)} key={ev.id}>
               <span className="tl-node" aria-hidden="true"></span>
-              <p className="mono"><time dateTime={ev.dateISO}>{ev.dateText}</time></p>
-              <h3>{ev.title}</h3>
-              <p className="mono muted">{ev.type}</p>
+              <p className="mono"><time dateTime={`${ev.dateISO}/${ev.endISO}`}>{ev.dateText}</time></p>
+              <h3>
+                <Link className="ev-title-link" href={ev.archivePath}>{ev.title}</Link>
+              </h3>
+              <p className="mono muted">{ev.type} · {ev.typeZh}</p>
             </li>
           ))}
         </ol>

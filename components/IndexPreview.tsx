@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 import EventImage from "./EventImage";
 import { colorStyle, events } from "@/lib/events";
@@ -37,11 +38,13 @@ export default function IndexPreview() {
     <section className="section" id="index" aria-labelledby="index-title">
       <div className="wrap">
         <div className="section-head reveal">
-          <h2 className="slash" id="index-title">index/</h2>
-          <p className="sub-zh">網站索引</p>
+          <h2 id="index-title">
+            <span className="slash">index/</span>
+            <span className="sub-zh">展覽網站索引</span>
+          </h2>
         </div>
         <div className="index-grid">
-          <div className="index-list" role="tablist" aria-label="活動網站索引" aria-orientation="vertical">
+          <div className="index-list" role="tablist" aria-label="東海大學工設系第35屆活動網站索引" aria-orientation="vertical">
             {events.map((e, k) => (
               <button
                 key={e.id}
@@ -72,20 +75,31 @@ export default function IndexPreview() {
             onKeyDown={onPanelKey}
           >
             <div className="preview-media">
-              <EventImage key={ev.id} src={ev.image} title={ev.title} alt={`${ev.title}（${ev.id} ${ev.typeZh}）主視覺`} />
+              <EventImage
+                key={ev.id}
+                src={ev.image}
+                title={ev.title}
+                alt={`${ev.title}（${ev.id} 東海大學工設系${ev.typeZh}）主視覺`}
+              />
             </div>
             <div className="preview-body">
               <p className="mono">{ev.id} / {ev.type} <span className="px" aria-hidden="true"></span></p>
-              <h3 className="preview-title">{ev.title}</h3>
+              <h3 className="preview-title">
+                <Link className="ev-title-link" href={ev.archivePath}>{ev.title}</Link>
+              </h3>
               <p className="muted">{ev.subtitle} · {ev.typeZh}</p>
               <p className="muted">{ev.slogan}</p>
-              <p className="mono small"><time dateTime={ev.dateISO}>{ev.dateText}</time> / {ev.venue}</p>
+              <p className="mono small">
+                <time dateTime={`${ev.dateISO}/${ev.endISO}`}>{ev.dateText}</time> / {ev.venue}
+              </p>
             </div>
             <div className="preview-actions">
               <button type="button" className="btn btn-secondary" onClick={() => select(current - 1, false)}><span>← prev</span></button>
               <button type="button" className="btn btn-secondary" onClick={() => select(current + 1, false)}><span>Next →</span></button>
               <a className="btn btn-primary" href={ev.url} target="_blank" rel="noopener">
-                <span>{ev.host}</span><span className="arrow" aria-hidden="true">↗</span>
+                <span>{ev.host}</span>
+                <span className="sr-only"> — 前往東海大學工設系{ev.typeZh}《{ev.title}》官方網站</span>
+                <span className="arrow" aria-hidden="true">↗</span>
               </a>
             </div>
           </div>

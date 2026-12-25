@@ -2,7 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export default function EventImage({ src, title, alt }: { src: string; title: string; alt: string }) {
+export default function EventImage({
+  src,
+  title,
+  alt,
+  eager = false,
+}: {
+  src: string;
+  title: string;
+  alt: string;
+  eager?: boolean;
+}) {
   const [failed, setFailed] = useState(false);
   const ref = useRef<HTMLImageElement>(null);
 
@@ -14,7 +24,18 @@ export default function EventImage({ src, title, alt }: { src: string; title: st
 
   return (
     <>
-      <img ref={ref} src={src} alt={alt} width={800} height={600} loading="lazy" hidden={failed} onError={() => setFailed(true)} />
+      <img
+        ref={ref}
+        src={src}
+        alt={alt}
+        width={800}
+        height={600}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        fetchPriority={eager ? "high" : undefined}
+        hidden={failed}
+        onError={() => setFailed(true)}
+      />
       <div className="fallback" hidden={!failed}>{title}</div>
     </>
   );

@@ -44,6 +44,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  async redirects() {
+    return events.map((ev) => ({
+      source: `/${ev.id}`,
+      destination: ev.archivePath,
+      permanent: true,
+    }));
+  },
 };
 
 export default nextConfig;
