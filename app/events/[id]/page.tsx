@@ -7,7 +7,14 @@ import Header from "@/components/Header";
 import Ticker from "@/components/Ticker";
 import { colorStyle, events, getEventById } from "@/lib/events";
 import { buildEventJsonLd, serializeJsonLd } from "@/lib/jsonld";
-import { DEPT_URL, SITE_NAME, UNIVERSITY_URL, VENUE_FULL_ADDRESS } from "@/lib/seo";
+import {
+  DEPT_URL,
+  SITE_LAST_MODIFIED_ISO,
+  SITE_NAME,
+  SITE_URL,
+  UNIVERSITY_URL,
+  VENUE_FULL_ADDRESS,
+} from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -26,6 +33,9 @@ export async function generateMetadata({
 
   const title = ev.sitelinkTitle;
   const description = ev.sitelinkDescription;
+  const ogImageAlt = `${ev.sitelinkTitle}｜${SITE_NAME}主視覺`;
+  const ogImageUrl = `${SITE_URL}${ev.archivePath}/opengraph-image`;
+  const twitterImageUrl = `${SITE_URL}${ev.archivePath}/twitter-image`;
 
   return {
     title,
@@ -39,17 +49,38 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: `${title} — ${SITE_NAME}`,
+      title: `${title}｜${SITE_NAME}`,
       description,
       type: "article",
+      publishedTime: ev.dateISO,
+      modifiedTime: SITE_LAST_MODIFIED_ISO,
+      section: ev.typeZh,
+      tags: ev.keywords,
       url: ev.archivePath,
       locale: "zh_TW",
       siteName: SITE_NAME,
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: ogImageAlt,
+          type: "image/png",
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} — ${SITE_NAME}`,
+      title: `${title}｜${SITE_NAME}`,
       description,
+      images: [
+        {
+          url: twitterImageUrl,
+          width: 1200,
+          height: 630,
+          alt: ogImageAlt,
+        },
+      ],
     },
   };
 }
@@ -113,6 +144,7 @@ export default async function EventArchivePage({
               </div>
 
               <div className="event-panel">
+                <h2 className="event-subhead">exhibition-overview / 展覽簡介與基本資訊</h2>
                 <p className="event-slogan">{ev.slogan}</p>
                 <p className="event-summary">{ev.summary}</p>
 
@@ -164,7 +196,7 @@ export default async function EventArchivePage({
               </div>
             </div>
 
-            <nav className="event-nav" aria-label="其他東海大學工設系第35屆展覽">
+            <nav className="event-nav" aria-label="前後檔展覽導覽">
               <Link className="event-nav-link" href={prev.archivePath}>
                 <span className="mono muted">← previous / {prev.id} {prev.typeZh}</span>
                 <span className="event-nav-title">{prev.title}</span>
@@ -174,6 +206,28 @@ export default async function EventArchivePage({
                 <span className="event-nav-title">{next.title}</span>
               </Link>
             </nav>
+
+            <section className="event-siblings" aria-labelledby="all-exhibitions-title">
+              <div className="event-siblings-head">
+                <h2 id="all-exhibitions-title">東海大學工設系第35屆 2023–2026 四年展覽檔案</h2>
+                <Link className="mono inline-link" href="/">thuid.net 首頁 →</Link>
+              </div>
+              <div className="event-siblings-grid">
+                {events.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={item.archivePath}
+                    className="event-sibling"
+                    style={colorStyle(item)}
+                    aria-current={item.id === ev.id ? "page" : undefined}
+                  >
+                    <span className="mono muted">{item.id} · {item.typeZh}</span>
+                    <strong>{item.title}</strong>
+                    <span className="mono muted">{item.host}</span>
+                  </Link>
+                ))}
+              </div>
+            </section>
           </div>
         </article>
       </main>

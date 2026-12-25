@@ -12,7 +12,7 @@ const eventOrigins = Array.from(new Set(events.map((ev) => new URL(ev.url).origi
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: SITE_TITLE, template: `%s — ${SITE_NAME}` },
+  title: { default: SITE_TITLE, template: `%s｜${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   keywords: SITE_KEYWORDS,
   applicationName: SITE_NAME,
@@ -34,20 +34,13 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  alternates: {
-    canonical: "/",
-    languages: {
-      "zh-Hant-TW": "/",
-      "x-default": "/",
-    },
-  },
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     siteName: SITE_NAME,
     locale: "zh_TW",
     type: "website",
-    url: "/",
+    url: `${SITE_URL}/`,
   },
   twitter: {
     card: "summary_large_image",

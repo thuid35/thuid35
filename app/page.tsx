@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Ticker from "@/components/Ticker";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
@@ -8,6 +9,17 @@ import AboutFaq from "@/components/AboutFaq";
 import Footer from "@/components/Footer";
 import RevealObserver from "@/components/RevealObserver";
 import { buildJsonLd, serializeJsonLd } from "@/lib/jsonld";
+import { SITE_URL } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: `${SITE_URL}/`,
+    languages: {
+      "zh-Hant-TW": `${SITE_URL}/`,
+      "x-default": `${SITE_URL}/`,
+    },
+  },
+};
 
 const jsonLd = serializeJsonLd(buildJsonLd());
 

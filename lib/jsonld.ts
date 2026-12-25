@@ -40,6 +40,7 @@ const deptId = `${SITE_URL}/#department`;
 const universityId = `${SITE_URL}/#university`;
 const venueId = `${SITE_URL}/#venue`;
 const eventId = (ev: EventItem) => `${ev.url}/#event`;
+const navId = (ev: EventItem) => `${SITE_URL}/#nav-${ev.id}`;
 
 const postalAddress = {
   "@type": "PostalAddress",
@@ -50,7 +51,7 @@ const postalAddress = {
   addressCountry: VENUE_COUNTRY,
 };
 
-function buildSharedEntities() {
+function buildSharedEntities(includedEvents: EventItem[], includeNavParts = false) {
   return [
     {
       "@type": "WebSite",
@@ -60,13 +61,11 @@ function buildSharedEntities() {
       url: `${SITE_URL}/`,
       inLanguage: LANG,
       publisher: { "@id": orgId },
-      hasPart: events.map((ev) => ({
-        "@type": "WebPage",
-        "@id": `${SITE_URL}${ev.archivePath}/#webpage`,
-        url: `${SITE_URL}${ev.archivePath}`,
-        name: ev.sitelinkTitle,
-        description: ev.sitelinkDescription,
-      })),
+      ...(includeNavParts
+        ? {
+            hasPart: includedEvents.map((ev) => ({ "@id": navId(ev) })),
+          }
+        : {}),
     },
     {
       "@type": "CollegeOrUniversity",
@@ -130,7 +129,7 @@ function buildSharedEntities() {
       address: postalAddress,
       location: { "@id": venueId },
       parentOrganization: { "@id": deptId },
-      event: events.map((ev) => ({ "@id": eventId(ev) })),
+      event: includedEvents.map((ev) => ({ "@id": eventId(ev) })),
     },
   ];
 }
@@ -166,12 +165,15 @@ function buildExhibitionEventNode(ev: EventItem) {
       availability: "https://schema.org/InStock",
       url: ev.url,
     },
-    location: {
-      "@type": "Place",
-      name: ev.venue,
-      address: postalAddress,
-      containedInPlace: { "@id": venueId },
-    },
+    location:
+      ev.venue === VENUE_NAME
+        ? { "@id": venueId }
+        : {
+            "@type": "Place",
+            name: ev.venue,
+            address: postalAddress,
+            containedInPlace: { "@id": venueId },
+          },
   };
 }
 
@@ -183,7 +185,7 @@ export function buildJsonLd() {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      ...buildSharedEntities(),
+      ...buildSharedEntities(events, true),
       {
         "@type": "CollectionPage",
         "@id": `${SITE_URL}/#webpage`,
@@ -226,7 +228,7 @@ export function buildJsonLd() {
         itemListElement: events.map((ev, i) => ({
           "@type": "ListItem",
           position: i + 1,
-          name: `${ev.id} ${ev.typeZh}：${ev.title}`,
+          name: ev.sitelinkTitle,
           url: `${SITE_URL}${ev.archivePath}`,
           item: { "@id": eventId(ev) },
         })),
@@ -234,7 +236,7 @@ export function buildJsonLd() {
       ...events.map(buildExhibitionEventNode),
       ...events.map((ev, i) => ({
         "@type": "SiteNavigationElement",
-        "@id": `${SITE_URL}/#nav-${ev.id}`,
+        "@id": navId(ev),
         position: i + 1,
         name: ev.sitelinkTitle,
         description: ev.sitelinkDescription,
@@ -268,13 +270,13 @@ export function buildEventJsonLd(ev: EventItem) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      ...buildSharedEntities(),
+      ...buildSharedEntities([ev], false),
       {
         "@type": "WebPage",
         "@id": pageId,
         url: archiveUrl,
-        name: `${ev.title}（${ev.id} 東海大學工設系${ev.typeZh}）— ${SITE_NAME}`,
-        description: ev.summary,
+        name: `${ev.sitelinkTitle}｜${SITE_NAME}`,
+        description: ev.sitelinkDescription,
         keywords: ev.keywords.join(", "),
         datePublished: ev.dateISO,
         dateModified: SITE_LAST_MODIFIED_ISO,
@@ -303,7 +305,7 @@ export function buildEventJsonLd(ev: EventItem) {
           {
             "@type": "ListItem",
             position: 2,
-            name: `${ev.id} ${ev.typeZh}：${ev.title}`,
+            name: ev.sitelinkTitle,
             item: archiveUrl,
           },
         ],

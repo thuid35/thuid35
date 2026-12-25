@@ -14,7 +14,7 @@ export default function Footer() {
             <p>東海大學工業設計學系（東海大學工設系）第35屆</p>
           </div>
           <nav aria-label="東海大學工設系第35屆展覽檔案與網站">
-            <h2>events</h2>
+            <p className="footer-heading">events</p>
             <ul>
               {events.map((ev) => (
                 <li key={ev.id}>
@@ -31,7 +31,7 @@ export default function Footer() {
             </ul>
           </nav>
           <nav aria-label="東海大學與系所相關連結">
-            <h2>links</h2>
+            <p className="footer-heading">links</p>
             <ul>
               <li>
                 <a href={UNIVERSITY_URL} target="_blank" rel="noopener">

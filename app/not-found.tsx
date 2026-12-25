@@ -4,6 +4,7 @@ import { events } from "@/lib/events";
 
 export const metadata: Metadata = {
   title: "找不到頁面",
+  description: "找不到此頁面，請返回東海大學工設系第35屆（THUiD 35）首頁或瀏覽 2023–2026 展覽檔案。",
   robots: { index: false, follow: true },
 };
 

@@ -114,9 +114,9 @@ export const events: EventItem[] = [
     typeZh: "期中展",
     title: "大厝特厝",
     subtitle: "Home, Redefined",
-    sitelinkTitle: "2025 期中展《大厝特厝 Home, Redefined》",
+    sitelinkTitle: "2025 期中展《大厝特厝》",
     sitelinkDescription:
-      "東海大學工設系第35屆 2025 回顧網站：2025.05.17–05.23 於東海大學工設館 102 教室展出，用設計重新定義家與生活，附 2025ex.thuid.net 入口。",
+      "東海大學工設系第35屆 2025 期中展《大厝特厝 Home, Redefined》回顧網站：2025.05.17–05.23 於東海大學工設館 102 教室展出，附 2025ex.thuid.net 入口。",
     slogan: "用設計改變家的定義，用未來重新詮釋生活。",
     summary:
       "東海大學工業設計學系（東海大學工設系）第35屆期中展《大厝特厝 Home, Redefined》，於 2025 年 5 月 17 日至 5 月 23 日在東海大學工設館 102 教室舉辦，透過工業設計視角重新思考居住空間與家的定義，詮釋未來生活樣貌。",

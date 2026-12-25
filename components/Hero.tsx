@@ -4,10 +4,10 @@ export default function Hero() {
       <div className="wrap">
         <div className="hero-mark">
           <h1 className="wordmark" id="hero-title">
-            <span aria-hidden="true">THUiD</span>
+            <span>THUiD</span>
             <span className="colon" aria-hidden="true"><i></i><i></i></span>
-            <span aria-hidden="true">35</span>
-            <span className="sr-only">東海大學工設系第35屆 THUiD 35 — 東海大學工業設計學系 2023–2026 展覽回顧</span>
+            <span>35</span>
+            <span className="sr-only"> — 東海大學工設系第35屆（東海大學工業設計學系）2023–2026 展覽回顧</span>
           </h1>
         </div>
         <div className="hero-grid">

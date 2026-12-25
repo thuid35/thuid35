@@ -317,7 +317,7 @@ ul, ol { list-style: none; }
 .footer .logo { font-size: 32px; }
 .footer .px { background: var(--accent); }
 .footer p { color: var(--night-muted); margin-top: 12px; }
-.footer h2 { font-family: var(--font-mono); font-size: 13px; font-weight: 400; color: var(--night-muted); margin-bottom: 12px; text-transform: lowercase; }
+.footer .footer-heading { font-family: var(--font-mono); font-size: 13px; font-weight: 400; color: var(--night-muted); margin: 0 0 12px; text-transform: lowercase; }
 .footer li { padding: 4px 0; }
 .footer a { font-family: var(--font-mono); font-size: 14px; text-decoration: none; }
 .footer a:hover { text-decoration: underline; }
@@ -449,4 +449,22 @@ ul, ol { list-style: none; }
   .event-nav { grid-template-columns: 1fr 1fr; }
   .event-nav-link { border-bottom: 0; padding: 24px; }
   .event-nav-link + .event-nav-link { border-left: 1px solid var(--line); text-align: right; }
+}
+.event-subhead { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--muted); text-transform: lowercase; }
+.event-siblings { border-top: 1px solid var(--line); }
+.event-siblings-head { padding: 20px 16px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.event-siblings-head h2 { font-size: 18px; font-weight: 700; }
+.event-siblings-grid { display: grid; grid-template-columns: 1fr; }
+.event-sibling {
+  display: flex; flex-direction: column; gap: 4px; padding: 18px 16px;
+  text-decoration: none; border-bottom: 1px solid var(--line);
+}
+.event-sibling:last-child { border-bottom: 0; }
+.event-sibling:hover { background: var(--surface); }
+.event-sibling[aria-current="page"] { background: var(--surface); box-shadow: inset 4px 0 0 var(--c); }
+@media (min-width: 768px) {
+  .event-siblings-head { padding: 20px 24px; }
+  .event-siblings-grid { grid-template-columns: repeat(4, 1fr); }
+  .event-sibling { border-bottom: 0; padding: 20px 24px; }
+  .event-sibling + .event-sibling { border-left: 1px solid var(--line); }
 }

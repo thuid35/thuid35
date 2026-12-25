@@ -1,6 +1,6 @@
 export const SITE_URL = "https://thuid.net";
 export const SITE_NAME = "東海大學工設系第35屆";
-export const SITE_TITLE = "東海大學工設系第35屆 — THUiD 35 東海大學工業設計學系展覽回顧";
+export const SITE_TITLE = "東海大學工設系第35屆｜東海大學工業設計學系 THUiD 35";
 export const SITE_DESCRIPTION =
   "東海大學工業設計學系（東海大學工設系）第35屆 THUiD 35 活動回顧，收錄 2023–2026 大一期末展、期末展《綺想》、期中展《大厝特厝》與東海工設週 IDWEEK《孵化》展覽資訊與官方網站。";
 
