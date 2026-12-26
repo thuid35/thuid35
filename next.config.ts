@@ -49,7 +49,7 @@ const nextConfig: NextConfig = {
       { source: "/images/:path*", headers: immutableCache },
       { source: "/icon.svg", headers: immutableCache },
       { source: "/favicon.ico", headers: immutableCache },
-      { source: "/apple-icon", headers: immutableCache },
+      { source: "/apple-touch-icon.png", headers: immutableCache },
       { source: "/opengraph-image", headers: immutableCache },
       { source: "/twitter-image", headers: immutableCache },
       { source: "/events/:id/opengraph-image", headers: immutableCache },

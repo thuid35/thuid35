@@ -37,7 +37,7 @@ export const SITE_PUBLISHED_ISO = "2025-12-23";
 export const SITE_LAST_MODIFIED_ISO = "2026-12-25";
 
 export const OG_IMAGE_URL = `${SITE_URL}/opengraph-image`;
-export const LOGO_IMAGE_URL = `${SITE_URL}/apple-icon`;
+export const LOGO_IMAGE_URL = `${SITE_URL}/apple-touch-icon.png`;
 export const IG_URL = "https://www.instagram.com/thuid.35/";
 export const DEPT_URL = "https://id.thu.edu.tw/";
 export const DEPT_EMAIL = "id@thu.edu.tw";

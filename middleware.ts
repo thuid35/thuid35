@@ -8,7 +8,6 @@ import {
   renderNotFoundMarkdown,
   renderPrivacyMarkdown,
 } from "@/lib/markdown";
-import { AI_CONTENT_SIGNAL, AI_LINK_HEADER } from "@/lib/seo";
 
 function parseQ(accept: string, mediaType: string): number | null {
   const parts = accept.toLowerCase().split(",");
@@ -78,6 +77,10 @@ function resolveMarkdown(pathname: string): { status: number; body: string } | {
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  if (pathname === "/apple-icon") {
+    return NextResponse.redirect(new URL("/apple-touch-icon.png", request.url), 308);
+  }
+
   if (isStaticOrMetadataRoute(pathname)) {
     return NextResponse.next();
   }
@@ -93,8 +96,6 @@ export function middleware(request: NextRequest) {
     const headers = new Headers({
       "Content-Type": "text/markdown; charset=utf-8",
       Vary: "Accept",
-      "Content-Signal": AI_CONTENT_SIGNAL,
-      Link: AI_LINK_HEADER,
       "X-Content-Type-Options": "nosniff",
       "Cache-Control":
         resolved.status === 200
@@ -119,8 +120,6 @@ export function middleware(request: NextRequest) {
   } else if (!existingVary.toLowerCase().includes("accept")) {
     response.headers.set("Vary", `${existingVary}, Accept`);
   }
-  response.headers.set("Content-Signal", AI_CONTENT_SIGNAL);
-  response.headers.set("Link", AI_LINK_HEADER);
   return response;
 }
 
