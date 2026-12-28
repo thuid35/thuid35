@@ -132,5 +132,16 @@ test("Trust anchor pages (/about, /contact, /privacy) have >= 500 chars and comp
 
     assert.ok(!html.includes("/apple-icon?"), `${file} should not emit hashed /apple-icon? URL`);
     assert.ok(html.includes("/apple-touch-icon.png"), `${file} should reference /apple-touch-icon.png`);
+
+    if (file === "index.html") {
+      const webpage = graph.find((n) => n["@type"] === "CollectionPage");
+      assert.ok(webpage, "index.html must include CollectionPage schema");
+      const firstKeywords = String(webpage.keywords).split(",").map((s) => s.trim()).slice(0, 2);
+      assert.deepEqual(firstKeywords, ["展覽回顧", "活動回顧"]);
+      for (const term of firstKeywords) {
+        assert.ok(main.includes(term), `Homepage content should include product term: ${term}`);
+      }
+      assert.deepEqual(org.knowsAbout.slice(0, 2), ["展覽回顧", "活動回顧"]);
+    }
   }
 });

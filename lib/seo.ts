@@ -5,8 +5,12 @@ export const SITE_DESCRIPTION =
   "東海大學工設系第35屆（東海大學工業設計學系 THUiD 35）2023–2026 展覽回顧：大一期末展、綺想、大厝特厝與東海工設週 IDWEEK。";
 
 export const SITE_KEYWORDS = [
-  "東海大學",
+  "展覽回顧",
+  "活動回顧",
+  "THUiD 35",
+  "東海工設週 IDWEEK",
   "東海大學工設系",
+  "東海大學",
   "東海大學工業設計學系",
   "東海工設",
   "東海工設系",
@@ -15,7 +19,6 @@ export const SITE_KEYWORDS = [
   "東海工設35屆",
   "東海工設35",
   "THUiD",
-  "THUiD 35",
   "THUiD35",
   "Tunghai University Industrial Design",
   "東海大學設計展",
