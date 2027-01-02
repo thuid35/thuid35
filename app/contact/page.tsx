@@ -72,7 +72,7 @@ export default function ContactPage() {
               <div className="about-copy">
                 <h2>展場位置與免費參觀說明</h2>
                 <p>
-                  東海大學工設系第 35 屆所舉辦的大一期末展、期末展《綺想》、期中展《大厝特厝》與東海工設週 THU IDWEEK《孵化 INKUBATION》，皆於臺中市西屯區東海大學第一教學區內的<strong>東海大學工業設計系館</strong>（含 ID101、102 教室、ID105 等展演空間）舉辦。所有展覽均採免費開放參觀，歡迎校內師生、設計產業夥伴、高中學生與社會大眾前來交流。
+                  東海大學工設系第 35 屆所舉辦的大一期末展《你說的今天，是昨天還是明天？》（Today, Yesterday, Tomorrow）、期末展《綺想 fantasy》、期中展《大厝特厝 Home, Redefined》與東海工設週《孵化 INKUBATION》（IDWeek - INKUBATION），皆於臺中市西屯區東海大學第一教學區內的<strong>東海大學工業設計系館</strong>（含 ID101、102 教室、ID105 等展演空間）舉辦。所有展覽均採免費開放參觀，歡迎校內師生、設計產業夥伴、高中學生與社會大眾前來交流。
                 </p>
                 <h2>如何聯繫 THUiD 35 第 35 屆團隊</h2>
                 <p>

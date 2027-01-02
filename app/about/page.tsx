@@ -74,7 +74,7 @@ export default function AboutPage() {
                 </p>
                 <h2>四年四場代表性展覽</h2>
                 <p>
-                  本屆四場展覽各自代表大學不同階段的設計探索：從記錄大一新生沒日沒夜投入實作的大一期末展《你說的今天，是昨天還是明天？》，到挑戰未來想像邊界的期末展《綺想 Whimsy》、以工業設計視角重新詮釋居住與生活的期中展《大厝特厝 Home, Redefined》，再到整合工業設計、展場規劃、互動藝術、產品設計與 3D 列印能量的東海工設週 THU IDWEEK《孵化 INKUBATION》。
+                  本屆四場展覽各自代表大學不同階段的設計探索：從記錄大一新生沒日沒夜投入實作的大一期末展《你說的今天，是昨天還是明天？》（Today, Yesterday, Tomorrow），到挑戰未來想像邊界的期末展《綺想 fantasy》、以工業設計視角重新詮釋居住與生活的期中展《大厝特厝 Home, Redefined》，再到整合工業設計、展場規劃、互動藝術、產品設計與 3D 列印能量的東海工設週《孵化 INKUBATION》（IDWeek - INKUBATION）。
                 </p>
                 <ul className="nf-links">
                   {events.map((ev) => (

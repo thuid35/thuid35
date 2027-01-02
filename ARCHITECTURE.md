@@ -12,7 +12,7 @@
   | 2023 | https://2023ex.thuid.net | 大一期末展「你說的今天，是昨天還是明天？」 |
   | 2024 | https://2024ex.thuid.net | 期末展「綺想」 |
   | 2025 | https://2025ex.thuid.net | 期中展「大厝特厝」 |
-  | 2026 | https://idweek.thuid.net | 東海工設週 THU IDWEEK「孵化 INKUBATION」 |
+  | 2026 | https://idweek.thuid.net | 東海工設週「孵化 INKUBATION」（IDWeek - INKUBATION） |
 
 ## 2. 技術選型
 
@@ -139,7 +139,7 @@ window.THUID_EVENTS = [
     url: "https://2024ex.thuid.net", host: "2024ex.thuid.net",
     type: "final-exhibition", typeZh: "期末展",
     title: "綺想",
-    subtitle: "Whimsy",
+    subtitle: "fantasy",
     slogan: "這是對於未來，我們的瘋狂想法。",
     dateText: "2025.01.02 (四) → 01.09 (四)", dateISO: "2025-01-02",
     venue: "東海大學工業設計系館",
@@ -161,7 +161,7 @@ window.THUID_EVENTS = [
     url: "https://idweek.thuid.net", host: "idweek.thuid.net",
     type: "id-week", typeZh: "東海工設週",
     title: "孵化 INKUBATION",
-    subtitle: "THU IDWEEK",
+    subtitle: "IDWeek - INKUBATION",
     slogan: "孕育・校驗・重生 —— 工業設計、展場規劃、互動藝術、產品設計、3D 列印。",
     dateText: "2025.12.23 (二) → 12.29 (一)", dateISO: "2025-12-23",
     venue: "東海大學工業設計系館 ID105",
@@ -173,7 +173,7 @@ window.THUID_EVENTS = [
 ## 6. `<head>` 要求
 
 - `lang="zh-Hant-TW"`、viewport、`<title>THUiD 35 — 2023→2026 回顧</title>`。
-- `meta description`：「東海大學工業設計學系第35屆，2023–2026 四年活動回顧：大一期末展、綺想、大厝特厝、東海工設週 IDWEEK。」
+- `meta description`：「東海大學工業設計學系第35屆，2023–2026 四年活動回顧：大一期末展、綺想、大厝特厝、東海工設週 IDWeek。」
 - Open Graph：`og:title`、`og:description`、`og:url=https://thuid.net/`、`og:type=website`、`og:locale=zh_TW`。
 - `<link rel="canonical" href="https://thuid.net/">`。
 - JSON-LD：`Organization`（name: THUiD 35, url）+ 4 個 `ExhibitionEvent`（name、startDate、location、url）。由 events.js 資料手動寫入 head 即可（靜態）。
@@ -309,8 +309,8 @@ vercel.json         # www.thuid.net → thuid.net 301
 ## E4. Metadata 強化（`app/layout.tsx`，集中常數放 `lib/seo.ts`）
 
 - `title: { default: "THUiD 35 — 東海大學工業設計學系第35屆 2023–2026 活動回顧", template: "%s — THUiD 35" }`
-- `description`（約 120 字中文）：「東海大學工業設計學系（東海工設）第35屆 THUiD 35 的四年活動回顧，收錄 2023 大一期末展《你說的今天，是昨天還是明天？》、2024 期末展《綺想》、2025 期中展《大厝特厝》與 2026 東海工設週 IDWEEK《孵化 INKUBATION》，一次看完展覽日期、地點與官方網站。」
-- `keywords`：東海大學, 東海工設, 東海大學工業設計學系, 工業設計, THUiD, THUiD35, 東海工設35屆, 期末展, 期中展, 東海工設週, IDWEEK, 綺想, 大厝特厝, 孵化, 設計展, 台中設計展
+- `description`（約 120 字中文）：「東海大學工業設計學系（東海工設）第35屆 THUiD 35 的四年活動回顧，收錄 2023 大一期末展《你說的今天，是昨天還是明天？》、2024 期末展《綺想》、2025 期中展《大厝特厝》與 2026 東海工設週 IDWeek《孵化 INKUBATION》，一次看完展覽日期、地點與官方網站。」
+- `keywords`：東海大學, 東海工設, 東海大學工業設計學系, 工業設計, THUiD, THUiD35, 東海工設35屆, 期末展, 期中展, 東海工設週, IDWeek, 綺想, 大厝特厝, 孵化, 設計展, 台中設計展
 - `applicationName: "THUiD 35"`, `authors/creator/publisher: "THUiD 35"`, `category: "design"`
 - `robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } }`
 - `alternates: { canonical: "/", languages: { "zh-Hant-TW": "/" } }`

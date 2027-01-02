@@ -130,7 +130,7 @@ function buildSharedEntities(includedEvents: EventItem[], includeNavParts = fals
       knowsAbout: [
         "展覽回顧",
         "活動回顧",
-        "東海工設週 IDWEEK",
+        "東海工設週 IDWeek",
         "工業設計",
         "產品設計",
         "展場規劃",

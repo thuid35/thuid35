@@ -2,13 +2,13 @@ export const SITE_URL = "https://thuid.net";
 export const SITE_NAME = "東海大學工設系第35屆";
 export const SITE_TITLE = "東海大學工設系第35屆｜東海大學工業設計學系 THUiD 35";
 export const SITE_DESCRIPTION =
-  "東海大學工設系第35屆（東海大學工業設計學系 THUiD 35）2023–2026 展覽回顧：大一期末展、綺想、大厝特厝與東海工設週 IDWEEK。";
+  "東海大學工設系第35屆（東海大學工業設計學系 THUiD 35）2023–2026 展覽回顧：大一期末展、綺想、大厝特厝與東海工設週 IDWeek。";
 
 export const SITE_KEYWORDS = [
   "展覽回顧",
   "活動回顧",
   "THUiD 35",
-  "東海工設週 IDWEEK",
+  "東海工設週 IDWeek",
   "東海大學工設系",
   "東海大學",
   "東海大學工業設計學系",
@@ -26,11 +26,14 @@ export const SITE_KEYWORDS = [
   "東海大學工設系期末展",
   "東海大學工設系期中展",
   "東海工設週",
-  "THU IDWEEK",
-  "IDWEEK",
+  "IDWeek - INKUBATION",
+  "IDWeek",
   "你說的今天，是昨天還是明天？",
+  "Today, Yesterday, Tomorrow",
   "綺想",
+  "fantasy",
   "大厝特厝",
+  "Home, Redefined",
   "孵化 INKUBATION",
   "工業設計",
   "台中設計展",
@@ -75,7 +78,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "東海大學工業設計學系第35屆舉辦過哪些展覽？",
     answer:
-      "共有四場展覽：2023 學年大一期末展《你說的今天，是昨天還是明天？》、2024 學年期末展《綺想 Whimsy》、2025 學年期中展《大厝特厝 Home, Redefined》，以及 2025–2026 東海工設週 THU IDWEEK《孵化 INKUBATION》。",
+      "共有四場展覽：2023 學年大一期末展《你說的今天，是昨天還是明天？》（Today, Yesterday, Tomorrow）、2024 學年期末展《綺想 fantasy》、2025 學年期中展《大厝特厝 Home, Redefined》，以及 2025–2026 東海工設週《孵化 INKUBATION》（IDWeek - INKUBATION）。",
   },
   {
     question: "東海大學工設系的展覽都在哪裡舉辦？需要門票嗎？",
